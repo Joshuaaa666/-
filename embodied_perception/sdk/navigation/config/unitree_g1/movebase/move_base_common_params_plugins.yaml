@@ -1,0 +1,24 @@
+# Footprint
+footprint: [[0.15, 0.3],[0.15, -0.3],[-0.95,-0.3],[-0.95,0.3]]
+footprint_padding: 0.03
+
+# Replanning
+controller_frequency: 20.0
+# If the controller failed, clear obstacles and retry; after 'controller_patience' seconds, abort and replan
+controller_patience: 3.0
+# Don't continually replan (only when controller failed)
+planner_frequency: 0.05
+# If the first planning attempt failed, abort planning retries after 'planner_patience' seconds...
+planner_patience: 5.0
+ # ... or after 'max_planning_retries' attempts (whichever happens first)
+max_planning_retries: 10
+# Abort controller and trigger recovery behaviors after 'oscillation_timeout' seconds
+oscillation_timeout: 30.0
+
+# Recovery Behaviors
+recovery_behavior_enabled: false
+recovery_behaviors: [{name: conservative_reset, type: clear_costmap_recovery/ClearCostmapRecovery}, {name: aggressive_reset, type: clear_costmap_recovery/ClearCostmapRecovery}]
+conservative_reset:
+  # Clear obstacles farther away than 'reset_distance' meters
+  reset_distance: 0.0
+  force_updating: true

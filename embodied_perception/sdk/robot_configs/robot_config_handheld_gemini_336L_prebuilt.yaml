@@ -1,0 +1,30 @@
+# Robot URDF model
+urdf_path: "/path/to/urdf"
+
+# Cloud API robot id
+robot_id: "sim_robot_gemini_0"
+
+# Build scene graph from scratch
+reset_scene: False
+
+# Record robot observation or not
+oberservations:
+    record: False
+
+# Perception configuration
+perception:
+    detections:
+        run_type: "remote" # "native"
+    enable_attr_building: True
+
+# gemini
+camera_params:
+    camera_name: "gemini_336l"
+    fov: 0
+    width: 1280
+    height: 720
+    distorion: []
+    fx: 611.331
+    fy: 611.334
+    cx: 633.433
+    cy: 361.724

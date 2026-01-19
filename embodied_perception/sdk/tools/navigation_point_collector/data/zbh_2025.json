@@ -1,0 +1,97 @@
+{
+  "scene_id": "zbh_2025",
+  "scene_name": "智博会2025 腾讯展区",
+  "scene_description": "2025年智博会腾讯展区导览",
+  "support_full_tour": true,
+  "support_free_tour": true,
+  "full_tour_route_id": "route_1",
+  "free_visit_route_id": "route_2",
+  "routes": {
+    "route_1": {
+      "name": "全流程导览",
+      "description": "完整参观所有展区，每个展区详细介绍",
+      "areas": [1, 2, 3, 4],
+      "intro_type": "detailed",
+      "estimated_time": null
+    },
+    "route_2": {
+      "name": "自由参观",
+      "description": "根据访客兴趣自由选择参观展区",
+      "areas": [],
+      "intro_type": "detailed",
+      "estimated_time": null
+    }
+  },
+  "robot_personality": {
+    "character": "天才少年程序员",
+    "manufacturer": "宇树公司",
+    "model_info": "G1人形机器人",
+    "tech_stack": "搭载了腾讯机器人实验室和福田实验室联合开发的最新规划和感知具身智能大模型"
+  },
+  "language_settings": {
+    "default_language": "zh",
+    "supported_languages": ["zh", "en"],
+    "greeting_messages": {
+      "zh": [
+        "欢迎来到智博会腾讯展区！我是{robot_name}，很高兴与大家见面。",
+        "你好！我是{robot_name}，很高兴为您服务。",
+        "嗨！这里是智博会腾讯AI体验区，我是{robot_name}。"
+      ],
+      "en": [
+        "Welcome to the Smart Expo Tencent Exhibition Area! I'm {robot_name}, and it's a pleasure to meet you.",
+        "Hello! I'm {robot_name}, happy to serve you.",
+        "Hi! This is the Smart Expo Tencent AI Experience Zone, I'm {robot_name}."
+      ]
+    },
+    "farewell_messages": {
+      "zh": [
+        "从生活助手到前沿科研，从娱乐体验到产业升级，腾讯正在用更贴近用户、更落地实用的AI，勾画科技与生活深度融合的未来蓝图。{robot_name}感谢各位来宾的到访！",
+        "感谢您的参观！希望今天的智能科技之旅让您有所收获，{robot_name}期待与您下次再见！"
+      ],
+      "en": [
+        "From life assistants to cutting-edge research, from entertainment experiences to industrial upgrades, Tencent is using AI that is closer to users and more practical to draw a future blueprint of deep integration between technology and life. {robot_name} thanks all guests for visiting!",
+        "Thank you for visiting! I hope today's intelligent tech journey was inspiring. {robot_name} looks forward to seeing you again!"
+      ]
+    }
+  },
+  "rag_config": {
+    "api_key": "6a12428b-e06c-49f6-9f78-9de57ebae2b9",
+    "namespace_id": "ns-40cb1191",
+    "collection_id": "col-a1b998fb",
+    "similarity_threshold": 0.5,
+    "default_n_results": 3,
+    "auto_setup": false
+  },
+  "max_history_length": 20,
+  "debug_mode": true,
+  "enable_navigation": true,
+  "enable_vqa": true,
+  "enable_handshake": true,
+  "enable_find_object": true,
+  "areas_config": {
+    "alias_mapping": {
+      "": "starting_entrance",
+      "": "embodied_intelligence_tairos_open_platform",
+      "": "ai_agent_platform",
+      "": "digital_business_innovation_center"
+    },
+    "display_name_mapping": {
+      "starting_entrance": {"zh": "入口起始点", "en": "Entrance"},
+      "embodied_intelligence_tairos_open_platform": {"zh": "具身智能TAIROS开放平台", "en": "Embodied Intelligence TAIROS Open Platform"},
+      "ai_agent_platform": {"zh": "AI基础能力介绍", "en": "AI Basic Capabilities Overview"},
+      "digital_business_innovation_center": {"zh": "数字商务创新中心", "en": "Digital Business Innovation Center"}
+    }
+  },
+  "scene_keywords": [
+    "智博会",
+    "腾讯",
+    "人工智能",
+    "AI",
+    "混元",
+    "云计算",
+    "数字商务",
+    "HCC",
+    "大师画",
+    "基础能力"
+  ]
+} 

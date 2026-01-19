@@ -1,0 +1,14 @@
+port: 5555
+# Moves left/right arm if only the trigger button is pressed.
+# Empty button name disables the corresponding arm.
+is_in_mirror: false
+left_trigger_button: left_grip
+right_trigger_button: right_grip
+headset_trigger_button: right_primary_button
+fix_rpy: [false, false, false]
+xyz_scale: [1.0, 1.0, 1.0]
+rpy_scale: [1.0, 1.0, 1.0]
+T_RobotTele:
+  translation: [0, 0, 0.]
+  rotation: !deg [0, 0, 0]
+joint_transform: {}

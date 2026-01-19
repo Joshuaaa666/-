@@ -1,0 +1,56 @@
+TrajectoryPlannerROS:
+  max_vel_x: 0.45
+  min_vel_x: 0.05 # 0.1
+  max_vel_theta: 0.8  # 1.0
+  min_in_place_vel_theta: 0.3  # 0.4
+  acc_lim_theta: 3.2
+  acc_lim_x: 2.5
+  acc_lim_y: 2.5
+  holonomic_robot: false
+
+# DWAPlannerROS:
+#   # 完全重新设置速度参数，更接近 TrajectoryPlannerROS 的风格
+#   max_vel_x: 0.45            # 与 TrajectoryPlannerROS 保持一致
+#   min_vel_x: 0.1             # 提高最小速度
+#   max_vel_theta: 0.8         # 与 TrajectoryPlannerROS 保持一致
+#   min_vel_theta: 0.2
+#   max_vel_trans: 0.45        # 确保与 max_vel_x 一致
+#   min_vel_trans: 0.1
+
+#   # 使用更简单的加速度限制
+#   acc_lim_x: 2.5             # 与 TrajectoryPlannerROS 保持一致
+#   acc_lim_y: 0.0
+#   acc_lim_theta: 3.2         # 与 TrajectoryPlannerROS 保持一致
+
+#   # 简化轨迹评估
+#   path_distance_bias: 0.6     # 大幅降低，让路径跟随更宽松
+#   goal_distance_bias: 0.8     # 保持适度的目标吸引力
+#   occdist_scale: 0.01
+
+#   # 简化轨迹生成
+#   sim_time: 1.0              # 减少模拟时间
+#   vx_samples: 6              # 减少采样数
+#   vtheta_samples: 10
+
+#   # 局部路径规划参数
+#   forward_point_distance: 0.325  # 前向预测点距离
+#   stop_time_buffer: 0.2         # 停止时间缓冲
+#   scaling_speed: 0.1
+#   max_scaling_factor: 1.0
+
+#   # 目标容差
+#   xy_goal_tolerance: 0.2     # 减小位置容差，提高精度
+#   yaw_goal_tolerance: 0.3    # 减小角度容差
+#   latch_xy_goal_tolerance: false  # 改为false，避免过早停止
+
+#   # 其他参数
+#   holonomic_robot: false
+#   publish_traj_pc: true
+#   publish_cost_grid_pc: true
+
+#   # 启用备选目标点功能
+#   prune_plan: true              # 允许裁剪路径点
+#   allow_unknown: false          # 不允许规划到未知区域
+#   clearing_rotation_allowed: true # 允许原地旋转来寻找可行路径
+#   select_alternative_goals: true # 启用备选目标点选择
+#   alternative_goal_search_radius: 0.5 # 搜索半径，可以根据需要调整

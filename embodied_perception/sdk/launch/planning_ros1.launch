@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<launch>
+    <arg name="local_mode" default="false" doc="Enable local mode for planning"/>
+    <arg name="robot_config" doc="Robot configuration file name"/>
+    <arg name="robot_id" default="" doc="Unique robot id"/>
+    <arg name="scene_name" default="" doc="Unique scene name"/>
+    <arg name="scene_cache_dir" default="/data/scene_cache" doc="Path to scene cache directory where stores the slam map, navigation_map, occ_map and pcl bag."/>
+
+    <node name="planning" pkg="embodied_perception_sdk" type="planning.py" output="screen" required="true">
+        <param name="local_mode" type="bool" value="$(arg local_mode)"/>
+        <param name="robot_config" type="str" value="$(find embodied_perception_sdk)/embodied_perception/sdk/robot_configs/$(arg robot_config)"/>
+        <param name="robot_id" type="str" value="$(arg robot_id)"/>
+        <param name="scene_name" type="str" value="$(arg scene_name)"/>
+        <param name="scene_cache_dir" type="str" value="$(arg scene_cache_dir)"/>
+    </node>
+
+</launch>

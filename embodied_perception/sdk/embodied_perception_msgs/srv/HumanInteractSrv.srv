@@ -1,0 +1,5 @@
+string text_prompt
+sensor_msgs/CompressedImage image_prompt
+---
+string response_text
+int32 status

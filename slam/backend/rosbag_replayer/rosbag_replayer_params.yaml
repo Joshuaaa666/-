@@ -1,0 +1,22 @@
+# TODO(popshzhang): Move to pipeline
+
+# Slow down rosbag's replay speed
+sleep_second: 0
+
+# 1: Livox custom msg; 2: PointCloud2 msg;
+lidar_data_type: 1
+
+# Perfect the information in sites/*.yaml file
+rosbag_replayer_params:
+  # depth_rosbag:
+  #   topic_name: "/depth/image_raw"
+  #   rosbag_file: "/home/x/data_set/max_depth_imu/new_kinect_driver_large_scale_1/msf_result/depth.bag"
+  # imu_rosbag:
+  #   topic_name: "/imu0"
+  #   rosbag_file: "/home/x/data_set/msf/test/vision_202207081130.0.bag"
+  # lidar_rosbag:
+  #   topic_name: "/livox/lidar"
+  #   rosbag_file: "/home/x/data_set/lidar/100hz_2021-02-05-19-50-54.bag"
+  # ref_pose_rosbag:
+  #   topic_name: "/xlogger_ref_pose"
+  #   rosbag_file: "/home/x/data_set/lidar/100hz_2021-02-05-19-50-54.bag"

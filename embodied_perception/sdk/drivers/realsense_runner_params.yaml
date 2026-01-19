@@ -1,0 +1,27 @@
+publish_color_images: true
+publish_depth_images: false
+show_images: false
+save_directory: "/data/realsense_runner"
+overlay_rgb_image_file: ""
+description_per_serial_num:
+  example_realsense:
+    serial_num: ""
+    is_master: true
+    color_frame_width: 1280
+    color_frame_height: 720
+    depth_frame_width: 1280
+    depth_frame_height: 720
+    ir_frame_width: 1280
+    ir_frame_height: 720
+    sync_mode: 1
+    # For D401/405/455f, available fps: 5, 15, 30, 60, 90
+    # For D435/435i, available fps: 6, 15, 30, 60, 90
+    frame_rate: 15
+    auto_exposure: true
+    enable_temporal_filter: true
+    enable_spatial_filter: true
+    enable_decimation_filter: false
+    enable_disparity_frame: true
+    use_vsync_timestamp: false
+    enable_rgb_denoise: false
+    enable_d2c: true

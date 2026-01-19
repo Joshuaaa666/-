@@ -1,0 +1,14 @@
+point_cloud_topic: "/xman/point_cloud_for_reloc"
+
+bev_type: "occ"
+
+# Only support cpu now.
+use_gpu: false
+
+icp_max_distance: 1.0
+
+# Point Cloud Boundary Configuration
+point_cloud:
+  x_bound: [-70.0, 70.0]
+  y_bound: [-70.0, 70.0]
+  z_bound: [-5.0, 20.0]

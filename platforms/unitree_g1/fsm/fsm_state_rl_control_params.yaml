@@ -1,0 +1,103 @@
+config:
+  policy_config:
+    gait:
+      model_path: "platforms/unitree_g1/model/gait_test.onnx"
+      infer_thread_type: 0 # 0: synchronous; 1: periodic; 2: reactive
+  kp:
+    left_hip_pitch_joint: 100
+    left_hip_roll_joint: 100
+    left_hip_yaw_joint: 100
+    left_knee_joint: 150
+    left_ankle_pitch_joint: 40
+    left_ankle_roll_joint: 40
+    right_hip_pitch_joint: 100
+    right_hip_roll_joint: 100
+    right_hip_yaw_joint: 100
+    right_knee_joint: 150
+    right_ankle_pitch_joint: 40
+    right_ankle_roll_joint: 40
+    waist_yaw_joint: 300
+    waist_roll_joint: 300
+    waist_pitch_joint: 300
+    left_shoulder_pitch_joint: 100
+    left_shoulder_roll_joint: 100
+    left_shoulder_yaw_joint: 50
+    left_elbow_joint: 50
+    left_wrist_roll_joint: 20
+    left_wrist_pitch_joint: 20
+    left_wrist_yaw_joint: 20
+    right_shoulder_pitch_joint: 100
+    right_shoulder_roll_joint: 100
+    right_shoulder_yaw_joint: 50
+    right_elbow_joint: 50
+    right_wrist_roll_joint: 20
+    right_wrist_pitch_joint: 20
+    right_wrist_yaw_joint: 20
+    .default: 0
+  kd:
+    left_hip_pitch_joint: 2
+    left_hip_roll_joint: 2
+    left_hip_yaw_joint: 2
+    left_knee_joint: 4
+    left_ankle_pitch_joint: 2
+    left_ankle_roll_joint: 2
+    right_hip_pitch_joint: 2
+    right_hip_roll_joint: 2
+    right_hip_yaw_joint: 2
+    right_knee_joint: 4
+    right_ankle_pitch_joint: 2
+    right_ankle_roll_joint: 2
+    waist_yaw_joint: 3
+    waist_roll_joint: 3
+    waist_pitch_joint: 3
+    left_shoulder_pitch_joint: 2
+    left_shoulder_roll_joint: 2
+    left_shoulder_yaw_joint: 2
+    left_elbow_joint: 2
+    left_wrist_roll_joint: 1
+    left_wrist_pitch_joint: 1
+    left_wrist_yaw_joint: 1
+    right_shoulder_pitch_joint: 2
+    right_shoulder_roll_joint: 2
+    right_shoulder_yaw_joint: 2
+    right_elbow_joint: 2
+    right_wrist_roll_joint: 1
+    right_wrist_pitch_joint: 1
+    right_wrist_yaw_joint: 1
+    .default: 0
+  default_q:
+    left_hip_pitch_joint: -0.1
+    left_knee_joint: 0.3
+    left_ankle_pitch_joint: -0.2
+    right_hip_pitch_joint: -0.1
+    right_knee_joint: 0.3
+    right_ankle_pitch_joint: -0.2
+    left_shoulder_roll_joint: 0.2
+    left_elbow_joint: 1.0
+    right_shoulder_roll_joint: -0.2
+    right_elbow_joint: 1.0
+    .default: 0
+  q_scale:
+    .default: 1.0
+  qdot_scale:
+    .default: 0.05
+  ang_vel_scale: [0.25, 0.25, 0.25]
+  action_scale:
+    .default: 0.25
+  joint_order_in_model: [
+    "left_hip_pitch_joint",
+    "left_hip_roll_joint",
+    "left_hip_yaw_joint",
+    "left_knee_joint",
+    "left_ankle_pitch_joint",
+    "left_ankle_roll_joint",
+    "right_hip_pitch_joint",
+    "right_hip_roll_joint",
+    "right_hip_yaw_joint",
+    "right_knee_joint",
+    "right_ankle_pitch_joint",
+    "right_ankle_roll_joint"
+  ]
+
+cmd_scale: [2.0, 2.0, 0.25]
+max_cmd: [0.8, 0.5, 1.57]

@@ -1,0 +1,9 @@
+<launch>
+  <arg name="offline_pcd_file" default="" />
+  
+  <node name="pcl_feature_matching_reloc" pkg="embodied_perception_sdk" type="pcl_feature_matching_reloc_node.py" output="screen">
+    <param name="config_file" value="$(find embodied_perception_sdk)/slam/pcl_feature_matching_reloc/config/pcl_feature_matching_reloc.yaml" /> 
+    <param name="offline_pcd_file" value="$(arg offline_pcd_file)" if="$(eval arg('offline_pcd_file') != '')" />
+    <param name="offline_pcd_file" value="$(find embodied_perception_sdk)/slam/offline_pcd_file/scene_reloc.pcd" unless="$(eval arg('offline_pcd_file') != '')" />
+  </node>
+</launch>

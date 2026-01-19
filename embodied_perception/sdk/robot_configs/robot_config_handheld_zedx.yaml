@@ -1,0 +1,30 @@
+# Robot URDF model
+urdf_path: "/path/to/urdf"
+
+# Cloud API robot id
+robot_id: ""
+
+# Build scene graph from scratch
+reset_scene: True
+
+# Record robot observation or not
+oberservations:
+    record: False
+
+# Perception configuration
+perception:
+    detections:
+        run_type: "remote" # "native"
+    enable_attr_building: True
+
+# Zed
+camera_params:
+    camera_name: "zedx"
+    fov: 0
+    width: 960
+    height: 600
+    distorion: []
+    fx: 364.7198486328125
+    fy: 364.7198486328125
+    cx: 478.5088806152344
+    cy: 298.63140869140625

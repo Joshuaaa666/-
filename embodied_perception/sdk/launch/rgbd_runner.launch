@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<launch>
+    <arg name="rgbd_type" default="realsense" doc="The type of rgbd sensor to use: realsense, orbbec, zed"/>
+    <param name="rgbd_type" type="str" value="$(arg rgbd_type)" />
+    <env name="ROBOTICS_CONFIG_ROOT" value="$(find embodied_perception_sdk)"/>
+
+    <node name="rgbd_runner" pkg="embodied_perception_sdk" type="rgbd_runner" output="screen" respawn="true">
+        <env name="OB_EXTENSION_PATH" value="$(find embodied_perception_sdk)/lib"/>
+    </node>
+
+</launch>

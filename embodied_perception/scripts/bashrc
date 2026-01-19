@@ -1,0 +1,53 @@
+## 该文件用于设置镜像中的bash环境
+
+source /etc/bash.bashrc
+source /etc/skel/.bashrc
+
+if [ -f "/opt/ros/humble/setup.bash" ]; then
+    source "/opt/ros/humble/setup.bash"
+elif [ -f "/opt/ros/noetic/setup.bash" ]; then
+    source /opt/ros/noetic/setup.bash
+else
+    echo "ROS not found."
+    exit
+fi
+
+export PATH="$HOME/.local/bin:$PATH"
+
+work_dir=$(readlink -f $PWD)
+work_dirname=$(basename $work_dir)
+if [ $work_dirname = "embodied_perception_sdk" ]; then
+    export ROS_PACKAGE_PATH=$ROS_PACKAGE_PATH:$work_dir
+    export PYTHONPATH=$PYTHONPATH:$work_dir
+    export ROBOTICS_CONFIG_ROOT=$work_dir
+else
+    robotics_dir=$(readlink -f $work_dir/..)
+    export PYTHONPATH=$PYTHONPATH:$robotics_dir:$robotics_dir/out/embodied_perception_sdk
+    export ROS_PACKAGE_PATH=$ROS_PACKAGE_PATH:$robotics_dir/out/embodied_perception_sdk
+    export ROBOTICS_CONFIG_ROOT=$robotics_dir/out/embodied_perception_sdk
+fi
+export EMBODIED_PERCEPTION_SDK_ROOT=$work_dir
+
+# 若镜像运行在机器人端，需配置ROS多机通信网络，请打开下面三行注释
+#  - 将`机器人端IP`改为机器人实际的IP地址，其余内容无需修改
+#  - 机器人端IP可通过`ip a`命令查看
+#export ROS_IP=192.168.99.4
+#export ROS_MASTER_URI=http://$ROS_IP:11311
+#export ROS_HOSTNAME=$ROS_IP
+# 若镜像运行在机器人端，且当前导览使用微信语音识别和语音合成服务，需正确设置语音ID并打开如下配置
+# export WECHAT_ASR_APPID=语音识别密钥字符串
+# export WECHAT_TTS_BIZ_ID=语音合成密钥字符串
+# 若镜像运行在机器人端，需设置当前机器人平台名字(已支持: unitree_g1, engineai_pm01, astribot_s1, dobot_hexplorer)
+# export TAIROS_PLATFORM_NAME=机器人平台名字
+
+
+# 若镜像运行在PC端：ROS多机通信网络配置（实现可视化等功能），打开下面两行注释
+#  - 在PC上连接与机器人一样的局域网
+#  - `机器人端IP`替换机器人实际IP地址, `电脑端IP`替换为PC实际IP地址
+#  - 电脑端IP可通过`ip a`命令查看
+# export ROS_MASTER_URI=http://机器人端IP:11311
+# export ROS_HOSTNAME=电脑端IP
+export XDG_RUNTIME_DIR=/tmp/runtime-zy
+export QT_QPA_PLATFORM=xcb
+export XDG_RUNTIME_DIR=/tmp/runtime-zy
+export QT_QPA_PLATFORM=xcb

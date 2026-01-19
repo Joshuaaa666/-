@@ -1,0 +1,2 @@
+pointcloud_min_z: -1.0
+pointcloud_max_z: -0.35

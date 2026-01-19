@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<launch>
+    <arg name="launch_octomap_recorder" default="false" doc="Launch octomap recorder node"/>
+    <arg name="launch_pcl_feature_matching_reloc" default="false" doc="Launch relocalization node"/>
+    <arg name="scene_name" default="" doc="Unique scene name"/>
+    <arg name="scene_cache_dir" default="/data/scene_cache" doc="Path to scene cache directory where stores the slam map, navigation_map, occ_map and pcl bag."/>
+    <arg name="rviz" default="false" doc="Launch rviz node or not"/>
+
+    <env name="ROBOTICS_CONFIG_ROOT" value="$(find embodied_perception_sdk)"/>
+
+    <arg name="slam_mode" default="online"/>
+    <arg name="slam_data_source" default="sensor"/>
+
+    <!-- Launch parameters for octomap recorder -->
+    <arg name="update_pointcloud_height_range" default="false" doc="Update pointcloud height range for octomap generation"/>
+    <arg name="octomap_pointcloud_min_z" default="-1.0"/>
+    <arg name="octomap_pointcloud_max_z" default="-0.35"/>
+
+    <!-- Launch slam node-->
+    <include file="$(find embodied_perception_sdk)/slam/launch/run_slam.launch">
+        <arg name="mode" value="$(arg slam_mode)"/>
+        <arg name="data_source" value="$(arg slam_data_source)"/>
+        <arg name="offline_pcd_file" value="$(arg scene_cache_dir)/$(arg scene_name)/scene.pcd"/>
+        <arg name="offline_pcl_file" value="$(arg scene_cache_dir)/$(arg scene_name)/pcl.bag"/>
+        <arg name="rviz" value="$(arg rviz)"/>
+    </include>
+
+    <!-- Launch relocalization node-->
+    <include if="$(arg launch_pcl_feature_matching_reloc)"
+             file="$(find embodied_perception_sdk)/slam/pcl_feature_matching_reloc/launch/pcl_feature_matching_reloc.launch">
+        <arg name="offline_pcd_file" value="$(arg scene_cache_dir)/$(arg scene_name)/scene_reloc.pcd"/>
+    </include>
+
+    <!-- Launch octomap recorder node-->
+    <include if="$(arg launch_octomap_recorder)" file="$(find embodied_perception_sdk)/embodied_perception/sdk/navigation/launch/octomap_generator.launch">
+        <arg name="scene_name" value="$(arg scene_name)"/>
+        <arg name="update_pointcloud_height_range" value="$(arg update_pointcloud_height_range)"/>
+        <arg name="pointcloud_min_z" value="$(arg octomap_pointcloud_min_z)"/>
+        <arg name="pointcloud_max_z" value="$(arg octomap_pointcloud_max_z)"/>
+        <arg name="has_bag_file" value="false"/>
+        <arg name="rviz" value="$(arg rviz)"/>
+    </include>
+</launch>

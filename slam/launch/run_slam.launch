@@ -1,0 +1,84 @@
+<launch>
+    <!-- Config file -->
+    <arg name="site_config" default="$(env TAIROS_PLATFORM_NAME)_tairos.yaml"/>
+    <env name="SLAM_SITE_CONFIG" value="$(env ROBOTICS_CONFIG_ROOT)/slam/sites/$(arg site_config)"/>
+    <env name="ENABLE_ROS_PARAM_FOR_SLAM" value="true"/>
+
+    <!-- SLAM mode: online, offline_mapping, reloc or online_and_reloc -->
+    <!-- TODO(popshzhang): Check whether the parameter value is reasonable -->
+    <arg name="mode" default="online" doc="SLAM mode: online, offline_mapping, reloc or online_and_reloc"/>
+
+    <!-- Data source: replayer, sensor, rosmsgs or gazebo -->
+    <arg name="data_source" default="sensor" doc="Data source: replayer, sensor, rosmsgs or gazebo"/>
+
+    <!-- Support for setting up offline pcd files for relocation -->
+    <arg name="offline_pcd_file" default="$(env ROBOTICS_CONFIG_ROOT)/slam/offline_pcd_file/scene.pcd"
+                                 doc="Offline pcd file for relocation"/>
+    <!-- Support for setting up offline pcl files for octomap -->
+    <arg name="offline_pcl_file" default="" doc="Offline pcl file for octomap"/>
+
+    <!-- ROS namespace -->
+    <arg name="ros_namespace" default="xman"/>
+    <env name="ROS_NAMESPACE" value="$(arg ros_namespace)"/>
+
+     <group ns="$(arg ros_namespace)">
+        <!-- Online mode parameters -->
+        <rosparam if="$(eval arg('mode') == 'online')">
+            running_mode: 1
+        </rosparam>
+
+        <!-- Offline mode parameters -->
+        <rosparam if="$(eval arg('mode') == 'offline_mapping')">
+            running_mode: 2
+        </rosparam>
+
+        <!-- Reloc mode parameters -->
+        <rosparam if="$(eval arg('mode') == 'reloc')">
+            running_mode: 3
+        </rosparam>
+
+        <!-- Online and reloc fusion mode parameters -->
+        <rosparam if="$(eval arg('mode') == 'online_and_reloc')">
+            running_mode: 4
+        </rosparam>
+
+        <param if="$(eval arg('mode') == 'offline_mapping' or arg('mode') == 'reloc' or arg('mode') == 'online_and_reloc')"
+               name="pcd_file"
+               type="string"
+               value="$(arg offline_pcd_file)"/>
+    </group>
+
+    <group ns="$(arg ros_namespace)">
+        <rosparam if="$(eval arg('data_source') == 'replayer')">
+            data_source_type: 1
+        </rosparam>
+
+        <rosparam if="$(eval arg('data_source') == 'sensor')">
+            data_source_type: 2
+        </rosparam>
+
+        <rosparam if="$(eval arg('data_source') == 'gazebo')">
+            data_source_type: 3
+        </rosparam>
+
+        <rosparam if="$(eval arg('data_source') == 'rosmsgs')">
+            data_source_type: 4
+        </rosparam>
+    </group>
+
+    <!-- Main SLAM node -->
+    <arg name="pkg_name" default="embodied_perception_sdk"/>
+    <arg name="node_name" default="msf_runner"/>
+    <node pkg="$(arg pkg_name)" name="$(arg node_name)" type="msf_runner" output="screen" required="true"/>
+
+    <!-- Only record PCD under offline_mapping mode -->
+    <node if="$(eval arg('mode') == 'offline_mapping' and arg('offline_pcl_file') != '')"
+          pkg="rosbag" type="record" name="bag_recorder"
+          args="-O $(arg offline_pcl_file) /$(arg ros_namespace)/point_cloud_imu_for_octomap /tf" output="screen" required="true"/>
+
+    <!-- Enable rviz -->
+    <arg name="rviz" default="false" doc="Enable visualization"/>
+    <node name="slam_visualizer" pkg="rviz" type="rviz" args="-d $(env ROBOTICS_CONFIG_ROOT)/slam/rviz/slam_xman_ros1.rviz"
+    if="$(arg rviz)"/>
+
+</launch>

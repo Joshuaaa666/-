@@ -1,0 +1,43 @@
+<launch>
+  <arg name="scene_name" default="" doc="Unique scene name"/>
+  <arg name="scene_cache_dir" default="/data/scene_cache" doc="Path to scene cache directory where stores the slam map, navigation_map, occ_map and pcl bag."/>
+
+  <!-- 启动heartbeat_monitor -->
+  <include file="$(dirname)/heartbeat_monitor.launch"/>
+
+  <!-- 启动move_base节点 -->
+  <node pkg="move_base" type="move_base" respawn="false" name="move_base" output="screen">
+
+     <!-- 加载costmap参数  -->
+    <rosparam file="$(dirname)/../config/unitree_g1/costmap/voxel_3d_mode/costmap_common_params.yaml" command="load" ns="global_costmap" subst_value="true"/>
+    <rosparam file="$(dirname)/../config/unitree_g1/costmap/voxel_3d_mode/costmap_common_params.yaml" command="load" ns="local_costmap" subst_value="true"/>
+    <rosparam file="$(dirname)/../config/unitree_g1/costmap/voxel_3d_mode/local_costmap_params.yaml" command="load" subst_value="true"/>
+    <rosparam file="$(dirname)/../config/unitree_g1/costmap/voxel_3d_mode/global_costmap_params.yaml" command="load" subst_value="true"/>
+
+    <!-- 加载move_base参数 -->
+    <param name="SBPLLatticePlanner/primitive_filename" value="$(dirname)/../mprim/unicycle_diff_5cm_LessReverse.mprim" />
+    <rosparam file="$(dirname)/../config/unitree_g1/movebase/move_base_params.yaml" command="load" />
+    <rosparam file="$(dirname)/../config/unitree_g1/movebase/sbpl_global_planner_params.yaml" command="load" />
+    <rosparam file="$(dirname)/../config/unitree_g1/movebase/teb_local_planner_params.yaml" command="load" />
+
+    <remap from="cmd_vel" to="/robot/vel_cmd"/>
+
+  </node>
+
+  <node pkg="map_server" type="map_server" name="map_server" args="$(arg scene_cache_dir)/$(arg scene_name)/occ_map.yaml">
+  </node>
+
+  <node pkg="tf" type="static_transform_publisher" name="map2world" args="0 0 0 0 0 0 xman/near_ground_world_link map 50">
+  </node>
+
+  <!-- 启动costmap_2d_markers节点，用于可视化voxel_grid -->
+  <node pkg="costmap_2d" type="costmap_2d_markers" name="global_voxel_markers" output="screen">
+    <remap from="voxel_grid" to="/move_base/global_costmap/obstacles/voxel_grid"/>
+    <remap from="visualization_marker" to="/global_voxel_markers"/>
+  </node>
+  <node pkg="costmap_2d" type="costmap_2d_markers" name="local_voxel_markers" output="screen">
+    <remap from="voxel_grid" to="/move_base/local_costmap/obstacles/voxel_grid"/>
+    <remap from="visualization_marker" to="/local_voxel_markers"/>
+  </node>
+
+</launch>

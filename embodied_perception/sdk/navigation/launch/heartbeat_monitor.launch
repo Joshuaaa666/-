@@ -1,0 +1,18 @@
+<launch>
+
+  <!-- SLAM心跳Topic名称，默认为"/xman/slam_heartbeat" -->
+  <arg name="slam_heartbeat_topic" default="/xman/slam_heartbeat"/>
+
+  <!-- 心跳超时时间（秒），默认为1.5秒 -->
+  <arg name="heartbeat_timeout" default="1.5"/>
+
+  <!-- 检查频率（Hz），默认为1Hz -->
+  <arg name="check_rate" default="1.0"/>
+
+  <node name="heartbeat_monitor" pkg="embodied_perception_sdk" type="heartbeat_monitor.py" output="screen">
+    <param name="slam_heartbeat_topic" value="$(arg slam_heartbeat_topic)"/>
+    <param name="heartbeat_timeout" value="$(arg heartbeat_timeout)"/>
+    <param name="check_rate" value="$(arg check_rate)"/>
+  </node>
+
+</launch>

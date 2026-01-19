@@ -1,0 +1,75 @@
+prompt_classes:
+  - chair
+  - desk
+  - table
+  - lamp
+  - cabinet
+  - shelves
+  - monitor
+  - drawer
+  - printer
+  - telephone
+  - keyboard
+  - computer
+  - projector
+  - whiteboard
+  - binder
+  - calendar
+  - papers
+  - magazine
+  - folder
+  - alarm clock
+  - coffee machine
+  - storage space
+  - bookshelf
+  - trash bin
+  - light switch
+  - air conditioner
+  - fire extinguisher
+  - file cabinet
+  - paper towel dispenser
+  - tissue box
+  - water cooler
+  - stapler
+  - pen
+  - notebook
+  - mouse
+  - speaker
+  - clock
+  - rug
+  - sign
+  - backpack
+  - briefcase
+  - umbrella
+  - coat hanger
+  - bulletin board
+  - projector screen
+  - electrical outlet
+  - blackboard
+  - stapler remover
+  - paper clips
+  - scissors
+  - tape dispenser
+  - sticky notes
+  - desk organizer
+  - filing tray
+  - nameplate
+  - office chair mat
+  - desk lamp
+  - headset
+  - phone stand
+  - document holder
+  - shredder
+  - storage bin
+  - globe
+  - security camera
+  - wall clock
+  - office divider
+  - filing box
+  - pen holder
+  - coffee mug
+  - water bottle
+  - bulletin board pins
+  - desk pad
+  - office supplies
+  - laptop

@@ -1,0 +1,212 @@
+[
+  {
+    "id": 1,
+    "topic": "智博会腾讯展台主题",
+    "language": "zh",
+    "question": "智博会腾讯展台的主题是什么？",
+    "answer": "本次腾讯展台以\"让好用的AI成为普惠生产力\"为主题，旨在展示腾讯在人工智能领域的最新成果，以及这些技术如何真正服务于大众，提升生产效率，推动社会各领域的进步。整个展台划分为三大区域，AI基础能力区、AI好友圈、以及西南总部重点业务展示区域。"
+  },
+  {
+    "id": 2,
+    "topic": "Smart Expo Tencent Booth Theme",
+    "language": "en", 
+    "question": "What is the theme of Tencent's booth at Smart Expo?",
+    "answer": "This Tencent booth takes \"Making Useful AI Inclusive Productivity\" as its theme, aiming to showcase Tencent's latest achievements in the field of artificial intelligence and how these technologies can truly serve the public, improve production efficiency, and promote progress in various fields of society. The entire booth is divided into three areas: the AI basic capabilities area, AI friend circle, and the Southwest headquarters key business display area."
+  },
+  {
+    "id": 3,
+    "topic": "Robotics X实验室介绍",
+    "language": "zh",
+    "question": "什么是腾讯Robotics X实验室？",
+    "answer": "腾讯Robotics X实验室是腾讯的企业级机器人实验室，于2018年初在深圳建立，致力于机器人前沿技术的研究与应用。实验室由在机器人与人工智能领域有30年丰富经验的技术专家、ACM及IEEE双院士张正友博士领导。目前有正式员工50余人，其中60%多具有博士学位，绝大部分从海外引进。实验室的愿景为工业有产出，学术有影响，期望在将来创造人机共存、共创和共赢的未来。"
+  },
+  {
+    "id": 4,
+    "topic": "Robotics X Laboratory Introduction",
+    "language": "en",
+    "question": "What is Tencent Robotics X Laboratory?",
+    "answer": "Tencent Robotics X is Tencent's enterprise-level robotics laboratory, established in Shenzhen in early 2018, dedicated to the research and application of cutting-edge robotics technologies. The lab is led by Dr. Zhengyou Zhang, a technical expert with 30 years of experience in robotics and artificial intelligence, and a dual academician of ACM and IEEE. There are more than 50 regular employees, of which more than 60% have doctoral degrees, and most of them are introduced from overseas. The vision of the lab is to have industrial output and academic influence, hoping to create a future of coexistence, co-creation and win-win for humans and machines."
+  },
+  {
+    "id": 5,
+    "topic": "TAIROS具身智能平台",
+    "language": "zh",
+    "question": "什么是腾讯TAIROS平台？",
+    "answer": "TAIROS是腾讯Robotics X具身智能平台，基于腾讯Robotics X过往七年在机器人领域积累的技术能力，发布了包括规划大模型、多模态感知模型、感知行动联合大模型，通过标准化接口调用及SDK的方式对外提供服务，方便开发者以更低成本接入具身智能模型。平台支持在云端一键拉起仿真环境进行规划和感知模型的验证，目前已经适配过双足/轮式人形，四足，机械臂等多构型本体。"
+  },
+  {
+    "id": 6,
+    "topic": "TAIROS Embodied Intelligence Platform",
+    "language": "en",
+    "question": "What is Tencent TAIROS platform?",
+    "answer": "TAIROS is Tencent Robotics X's embodied intelligence platform, based on the technical capabilities accumulated by Tencent Robotics X in the field of robots over the past seven years. It has released a planning model, a multimodal perception model, and a perception-action joint model, and provides services to the outside world through standardized interface calls and SDKs, making it easier for developers to access embodied intelligence models at a lower cost. The platform supports one-click startup of a simulation environment in the cloud to verify the planning and perception models, and has been adapted to bipedal/wheeled humanoids, quadrupeds, robotic arms and other multi-configuration bodies."
+  },
+  {
+    "id": 7,
+    "topic": "腾讯AI整体战略布局",
+    "language": "zh",
+    "question": "腾讯在AI领域的整体战略是什么？",
+    "answer": "腾讯以帮助更多用户连接先进AI为出发点，持续加大AI投入，为用户提供好用的AI体验。一方面，腾讯持续不断发展自研混元大模型，积极投入大语言、多模态等方向技术研发，并在开源生态建设上持续贡献；另一方面，腾讯各项业务全面拥抱AI，并始终坚持以用户体验为依归，采用\"自研+开源\"的多模型策略，整合所有可用模型满足不同用户需求。"
+  },
+  {
+    "id": 8,
+    "topic": "Tencent AI Overall Strategy",
+    "language": "en",
+    "question": "What is Tencent's overall strategy in AI?",
+    "answer": "Tencent takes helping more users connect to advanced AI as its starting point, and continues to increase its investment in AI to provide users with a good AI experience. On the one hand, Tencent continues to develop its own Hunyuan large model, actively invests in technology research and development in large languages, multi-modality and other directions, and continues to contribute to the construction of an open source ecosystem; on the other hand, Tencent's various businesses fully embrace AI, and always adhere to user experience as the basis, adopting a self-developed + open source multi-model strategy to integrate all available models to meet the needs of different users."
+  },
+  {
+    "id": 9,
+    "topic": "腾讯混元大模型技术底座",
+    "language": "zh",
+    "question": "腾讯混元大模型有什么特点？",
+    "answer": "腾讯混元大模型是腾讯自研的通用大模型，在国内率先采用混合专家模型（MoE）结构，在通用基础能力和专业应用能力方面处于国内主流大模型领先地位。混元在云上提供了T1、Turbo S、Turbo、Pro、Standard、Lite、Vision等多个版本，支持文本、图像、视频和3D等多种模态内容的理解与生成。混元TurboS在Chatbot Arena上排名全球前八，国内仅次于DeepSeek。"
+  },
+  {
+    "id": 10,
+    "topic": "Tencent Hunyuan Large Model",
+    "language": "en",
+    "question": "What are the characteristics of Tencent Hunyuan large model?",
+    "answer": "Tencent Hunyuan Big Model is a general big model developed by Tencent. It is the first in China to adopt the mixed expert model (MoE) structure. It is in the leading position of domestic mainstream big models in terms of general basic capabilities and professional application capabilities. Hunyuan provides multiple versions such as T1, Turbo S, Turbo, Pro, Standard, Lite, Vision, etc. on the cloud, supporting the understanding and generation of multiple modal content such as text, images, videos and 3D. Hunyuan TurboS ranks among the top eight in the world on Chatbot Arena, second only to DeepSeek in China."
+  },
+  {
+    "id": 11,
+    "topic": "腾讯元宝AI应用",
+    "language": "zh",
+    "question": "腾讯元宝是什么产品？",
+    "answer": "腾讯元宝是帮用户提高工作和学习效率的AI助手，支持DeepSeek（V3和R1满血版）与腾讯自研混元（TurboS和T1）双模型，体验稳定流畅，不限量使用，并独家接入公众号等微信生态优质信源。元宝的产品功能包括：AI搜索、AI读图、AI阅读、AI写作等，可以为用户提供逻辑推理、职场办公、知识学习、趣味创作、生活百科等多个领域的辅助。"
+  },
+  {
+    "id": 12,
+    "topic": "Tencent Yuanbao AI Application",
+    "language": "en",
+    "question": "What is Tencent Yuanbao?",
+    "answer": "Tencent Yuanbao is an AI assistant that helps users improve their work and study efficiency. It supports DeepSeek (V3 and R1 full-blooded versions) and Tencent's self-developed Hunyuan (TurboS and T1) dual models, with a stable and smooth experience, unlimited use, and exclusive access to WeChat public accounts and other high-quality information sources. Yuanbao's product functions include: AI search, AI reading pictures, AI reading, AI writing, etc., which can provide assistance to users in multiple fields such as logical reasoning, workplace office, knowledge learning, fun creation, and life encyclopedias."
+  },
+  {
+    "id": 13,
+    "topic": "腾讯会议AI助手Pro",
+    "language": "zh",
+    "question": "腾讯会议AI助手Pro有什么功能？",
+    "answer": "基于腾讯混元大模型，腾讯会议AI助手升级为AI助手Pro，为会议全流程提供生成式智能支持。主要功能包括：1）实时问答：基于混元大模型，实时获取并分析网络信息和会议上下文；2）会议复盘：依托历史会议录制或转写，自动抽取关键节点与决策进展；3）会中协同：根据实时讨论动态回答问题；4）内容生成：会前准备、会中创作、会后沉淀；5）智能提醒：关键词及人名提醒；6）文档与图像解析：支持文件、截图或大屏拍摄图像进行结构化分析。"
+  },
+  {
+    "id": 14,
+    "topic": "Tencent Meeting AI Assistant Pro",
+    "language": "en",
+    "question": "What functions does Tencent Meeting AI Assistant Pro have?",
+    "answer": "Based on Tencent Hunyuan Big Model, Tencent Meeting AI Assistant has been upgraded to AI Assistant Pro, providing generative intelligent support for the entire meeting process. Main functions include: 1) Real-time Q&A: Based on the Hunyuan Big Model, obtain and analyze network information and meeting context in real time; 2) Meeting review: Based on historical meeting recordings or transcriptions, automatically extract key nodes and decision progress; 3) In-meeting collaboration: Dynamically answer questions based on real-time discussions; 4) Content generation: pre-meeting preparation, in-meeting creation, post-meeting sedimentation; 5) Intelligent reminders: keyword and name reminders; 6) Document and image analysis: support structured analysis of files, screenshots or large-screen images."
+  },
+  {
+    "id": 15,
+    "topic": "腾讯文档AI功能",
+    "language": "zh",
+    "question": "腾讯文档有哪些AI功能？",
+    "answer": "腾讯文档AI文档助手已全面应用于Word、Excel、PPT、PDF、智能文档、收集表、思维导图等文档类型，涵盖了文本内容秒级处理、函数公式运算应用、表格数据精准呈现、PPT快速生成美化、收集结果自动分析、思维导图一键生成等多项能力，并支持跨品类文档内容畅通流转。基于混元和DeepSeek双模驱动，文档总结、问答和大纲生成能力更全面，可直接智能生成Word、PPT、思维导图等可编辑内容。"
+  },
+  {
+    "id": 16,
+    "topic": "Tencent Docs AI Functions",
+    "language": "en",
+    "question": "What AI functions does Tencent Docs have?",
+    "answer": "Tencent Docs AI Document Assistant has been fully applied to document types such as Word, Excel, PPT, PDF, smart documents, collection tables, mind maps, etc., covering multiple capabilities such as text content processing in seconds, function formula calculation application, accurate presentation of table data, rapid generation and beautification of PPT, automatic analysis of collection results, one-click generation of mind maps, and supports smooth flow of cross-category document content. Driven by Hunyuan and DeepSeek dual modes, the document summary, Q&A and outline generation capabilities are more comprehensive, and can directly and intelligently generate editable content such as Word, PPT, mind maps, etc."
+  },
+  {
+    "id": 17,
+    "topic": "腾讯云HCC高性能计算集群",
+    "language": "zh",
+    "question": "什么是腾讯云HCC高性能计算集群？",
+    "answer": "腾讯云高性能计算集群(Tencent Hyper Computing Cluster,HCC)提供高性能计算、高性能存储、高性能网络、加速套件、云原生智能调度编排等能力，打破计算、存储、网络性能木桶效应，能满足大规模高性能计算、人工智能、大数据推荐等应用的并行计算需求。HCC以高性能云服务器为节点，搭载业内独有3.2TRDMA星脉网络和唯一规模化100GVPC内网传输，AI大模型训练性能提升40%，推理性能提升5.2倍。"
+  },
+  {
+    "id": 18,
+    "topic": "Tencent Cloud HCC High Performance Computing Cluster",
+    "language": "en",
+    "question": "What is Tencent Cloud HCC High Performance Computing Cluster?",
+    "answer": "Tencent Cloud High-performance Computing Cluster (HCC) provides high-performance computing, high-performance storage, high-performance network, acceleration kit, cloud-native intelligent scheduling and orchestration, etc., breaking the barrel effect of computing, storage, and network performance, and can meet the parallel computing needs of large-scale high-performance computing, artificial intelligence, big data recommendation and other applications. HCC uses high-performance cloud servers as nodes, equipped with the industry's unique 3.2TRDMA Xingmai network and the only large-scale 100GVPC intranet transmission, AI large model training performance improved by 40%, and reasoning performance improved by 5.2 times."
+  },
+  {
+    "id": 19,
+    "topic": "腾讯广告AI应用",
+    "language": "zh",
+    "question": "腾讯广告有哪些AI应用？",
+    "answer": "腾讯广告充分运用腾讯广告推荐大模型及腾讯混元大模型助力广告投放，实现广告推荐、广告创意生产、投放优化的全链路智能化。面向客户的产品主要包括：腾讯广告投放平台(ADQ)、腾讯广告妙思、腾讯广告妙问、腾讯广告妙播、腾讯广告如翼等。这些产品通过AI技术显著提升匹配精准度，带动多个垂直行业广告主投入同比增长。"
+  },
+  {
+    "id": 20,
+    "topic": "Tencent Advertising AI Applications",
+    "language": "en",
+    "question": "What AI applications does Tencent Advertising have?",
+    "answer": "Tencent Advertising makes full use of Tencent Advertising Recommendation Model and Tencent Hunyuan Model to assist in advertising delivery, realizing the full-link intelligence of advertising recommendation, advertising creative production, and delivery optimization. The main customer-oriented products include: Tencent Advertising Delivery Platform (ADQ), Tencent Advertising Miaosi, Tencent Advertising Miaowen, Tencent Advertising Miaobo, Tencent Advertising Ruyi, etc. These products significantly improve matching accuracy through AI technology, driving year-on-year growth in the investment of advertisers in multiple vertical industries."
+  },
+  {
+    "id": 21,
+    "topic": "腾讯天籁技术",
+    "language": "zh",
+    "question": "腾讯天籁技术是什么？",
+    "answer": "腾讯天籁技术是腾讯会议旗下的顶尖音频实时通信和处理研发团队开发的音频技术，专注于提升音频质量，特别是在云会议等应用场景中。坚持腾讯\"科技向善\"的理念，天籁实验室发起了\"腾讯天籁行动\"，将技术应用于人工耳蜗降噪和AI辅听等领域，解决社会问题。目前与诺尔康、美笛乐两家人工耳蜗设备厂商合作，并与中国联通推出了\"畅听王卡升级版\"。"
+  },
+  {
+    "id": 22,
+    "topic": "Tencent Tianlai Technology",
+    "language": "en",
+    "question": "What is Tencent Tianlai Technology?",
+    "answer": "Tencent Tianlai Technology is an audio technology developed by Tencent Meeting's top audio real-time communication and processing R&D team, focusing on enhancing audio quality, especially in cloud conferencing and other application scenarios. Adhering to Tencent's 'Technology for Good' philosophy, Tianlai Lab launched the 'Tencent Tianlai Initiative,' applying technology to areas such as cochlear implant noise reduction and AI-assisted hearing, addressing societal issues. Currently partnered with two cochlear implant device manufacturers, Nurotron and Med-El, and launched an upgraded version of 'Changting King Card' with China Unicom."
+  },
+  {
+    "id": 23,
+    "topic": "腾讯研发投入和专利",
+    "language": "zh",
+    "question": "腾讯在研发投入和专利方面的情况如何？",
+    "answer": "腾讯2025年一季报显示，当季资本开支达274.8亿元，同比增长91%，占营收15%；研发投入189.1亿元，同比增长21%。截至2025年3月底，腾讯在全球主要国家和地区专利申请公开总数超过8.6万件，专利授权数量超过4.6万件。腾讯持续夯实技术底座，核心业务的高质量增长为AI战略长线布局提供了坚实基础。"
+  },
+  {
+    "id": 24,
+    "topic": "Tencent R&D Investment and Patents",
+    "language": "en",
+    "question": "What is Tencent's situation in R&D investment and patents?",
+    "answer": "Tencent's first quarter report for 2025 showed that capital expenditures reached 27.48 billion yuan in the quarter, a year-on-year increase of 91%, accounting for 15% of revenue; R&D investment was 18.91 billion yuan, a year-on-year increase of 21%. As of the end of March 2025, the total number of patent applications published by Tencent in major countries and regions around the world exceeded 86,000, and the number of patent authorizations exceeded 46,000. Tencent continues to consolidate its technical foundation, and the high-quality growth of core businesses provides a solid foundation for the long-term layout of AI strategy."
+  },
+  {
+    "id": 25,
+    "topic": "腾讯云智能体开发平台",
+    "language": "zh",
+    "question": "腾讯云智能体开发平台有什么特点？",
+    "answer": "腾讯云智能体开发平台结合行业领先的LLM、MLLM、RAG、OCR等能力，灵活支持工作流、multiAgent等开发模式，帮助企业快速构建智能体。平台具有三大特点：1）RAG能力行业领先：支持从复杂Excel表里检索答案，支持从文档自动生成问答对与完整的问答校对与管理；2）全面Agent能力支持：工作流创新加入具备全局视野的Agent，支持智能的节点回退；3）实战打磨匹配客户需求：支持平台级、应用级、知识库等完整权限体系配置。"
+  },
+  {
+    "id": 26,
+    "topic": "Tencent Cloud Intelligent Agent Development Platform",
+    "language": "en",
+    "question": "What are the characteristics of Tencent Cloud Intelligent Agent Development Platform?",
+    "answer": "Tencent Cloud Intelligent Agent Development Platform combines industry-leading LLM, MLLM, RAG, OCR and other capabilities, and flexibly supports workflow, multi-Agent and other development modes to help enterprises quickly build intelligent agents. The platform has three major characteristics: 1) RAG capabilities are industry-leading: supports retrieval of answers from complex Excel tables, supports automatic generation of question-and-answer pairs from documents and complete question-and-answer proofreading and management; 2) Comprehensive Agent capability support: workflow innovation adds agents with a global perspective and supports intelligent node rollback; 3) Practical polishing to match customer needs: supports complete permission system configuration at platform level, application level, knowledge base, etc."
+  },
+  {
+    "id": 27,
+    "topic": "马化腾AI发展观点",
+    "language": "zh",
+    "question": "马化腾对AI发展有什么看法？",
+    "answer": "马化腾表示：\"我们最开始以为这是互联网十年不遇的机会，但是越想越觉得这是几百年不遇的、类似发明电的工业革命一样的机遇，所以我们觉得（AI）非常重要。关键还是要把底层的算法、算力和数据扎扎实实做好，而且更关键的是场景落地，相信我们是有很多场景是可以落地的。\"他认为AI能力已经对效果广告与长青游戏等业务产生了实质性的贡献，现有高质量收入带来的经营杠杆将支撑AI战略投入。"
+  },
+  {
+    "id": 28,
+    "topic": "Ma Huateng's Views on AI Development",
+    "language": "en",
+    "question": "What are Ma Huateng's views on AI development?",
+    "answer": "Ma Huateng stated: 'We initially thought that this was an opportunity that the Internet would not have in a decade, but the more we thought about it, the more we felt that this was an opportunity that would not be seen in hundreds of years, similar to the industrial revolution that invented electricity, so we think (AI) is very important. The key is to do a solid job of the underlying algorithms, computing power, and data, and more importantly, the implementation of the scenarios. I believe that we have many scenarios that can be implemented.' He believes that AI capabilities have made substantial contributions to businesses such as performance advertising and evergreen games, and the operating leverage brought by existing high-quality revenue will support AI strategic investment."
+  },
+  {
+    "id": 29,
+    "topic": "腾讯AI基础设施",
+    "language": "zh",
+    "question": "腾讯在AI基础设施方面有哪些建设？",
+    "answer": "在基础设施层面，腾讯云打造了腾讯云智算产品体系，包括HCC高性能计算集群、自研星脉网络、高性能存储组件CFSTurbo和GooseFS、向量数据库、计算加速套件、智算套件、高性能应用服务HAI等，为模型训推和智能应用提供底层支持。腾讯云还创建了全栈式人工智能开发服务平台TI，覆盖数据获取、处理、模型训练、评估、部署到应用的全流程。"
+  },
+  {
+    "id": 30,
+    "topic": "Tencent AI Infrastructure",
+    "language": "en",
+    "question": "What has Tencent built in terms of AI infrastructure?",
+    "answer": "At the infrastructure level, Tencent Cloud has created the Tencent Cloud Intelligent Computing product system, including HCC high-performance computing clusters, self-developed Xingmai network, high-performance storage components CFS Turbo and GooseFS, vector databases, computing acceleration kits, intelligent computing kits, high-performance application services HAI, etc., to provide underlying support for model training and intelligent applications. Tencent Cloud has also created a full-stack artificial intelligence development service platform TI, covering the entire process of data acquisition, processing, model training, evaluation, and deployment to applications."
+  }
+]

@@ -1,0 +1,9 @@
+# Glog settings
+glog:
+  # 0: stderr only, 1: files only, 2: both.
+  log_destination: 2
+  # Prints messages at or above this level to stderr.
+  # 0: INFO, 1: WARNING, 2: ERROR
+  stderrthreshold: 0
+  # Add modules under slam/
+  # vmodule:

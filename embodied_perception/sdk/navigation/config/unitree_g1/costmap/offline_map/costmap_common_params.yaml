@@ -1,0 +1,18 @@
+robot_base_frame: base_link
+transform_tolerance: 0.6
+publish_voxel_map: true
+navigation_map:
+  map_topic: map
+footprint: [[-0.12, 0.24], [0.12, 0.24], [0.12, -0.24], [-0.12, -0.24]]
+z_resolution: 0.2
+z_voxels: 8
+mark_threshold: 1.6 # 2
+
+# if track_unknown_space is false, unknown space will be treated as free space
+# if track_unknown_space is true, unknown space will be treated as no_information space
+track_unknown_space: false
+
+obstacles:
+  observation_sources: point_cloud_sensor
+  point_cloud_sensor: {sensor_frame: xman/slam_link, data_type: PointCloud2, topic: /xman/point_cloud_imu_for_nav, marking: true, 
+                        clearing: true, obstacle_range: 3.5, raytrace_range: 4.0, min_obstacle_height: 0.0, max_obstacle_height: 1.6}

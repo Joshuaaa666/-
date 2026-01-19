@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<launch>
+    <arg name="scene_name" default="" doc="Unique scene name"/>
+    <arg name="scene_cache_dir" default="/data/scene_cache"
+         doc="Path to scene cache directory where stores the slam map, navigation_map, occ_map and pcl bag."/>
+
+    <arg name="target_frame" default="/xman/world_link" doc=""/>
+    <arg name="source_frame" default="base_link"/>
+    <arg name="nav_point_output" default="$(arg scene_cache_dir)/$(arg scene_name)/navigation_points.json"/>
+    <arg name="graph_output" default="$(arg scene_cache_dir)/$(arg scene_name)/navigation_points_graph.json"/>
+
+    <arg name="has_corpus_file" default="true"/>
+    <arg name="has_pre_build_file" default="false"/>
+
+    <!-- Used for simulation environment such as issac sim-->
+    <arg name="use_sim_time" default="false"/>
+    <param name="use_sim_time" value="true" if="$(arg use_sim_time)" />
+
+    <!-- Launch navigation point collector -->
+    <node name="navigation_point_collector" pkg="embodied_perception_sdk"
+          type="navigation_point_collector_pipeline.py" output="screen">
+        <param name="target_frame" value="$(arg target_frame)"/>
+        <param name="source_frame" value="$(arg source_frame)"/>
+        <param name="nav_point_output" value="$(arg nav_point_output)"/>
+        <param name="graph_output" value="$(arg graph_output)"/>
+        <param if="$(arg has_corpus_file)" name="corpus_file" value="$(arg scene_cache_dir)/$(arg scene_name)/exhibition_data.json"/>
+        <param unless="$(arg has_corpus_file)" name="corpus_file" value=""/>
+        <param if="$(arg has_pre_build_file)" name="pre_build_file" value="$(arg scene_cache_dir)/$(arg scene_name)/navigation_points.json"/>
+        <param unless="$(arg has_pre_build_file)" name="pre_build_file" value=""/>
+    </node>
+
+</launch>

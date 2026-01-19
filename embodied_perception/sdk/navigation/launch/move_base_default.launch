@@ -1,0 +1,32 @@
+<launch>
+  <!-- <arg name="map_file" default="$(dirname)/../map/costmap_exhibition.yaml"/>
+  <node name="static_map_server" pkg="map_server" type="map_server" args="$(arg map_file)" output="screen">
+    <param name="frame_id" type="string" value="map"/>
+  </node> -->
+
+  <!-- 启动heartbeat_monitor -->
+  <include file="$(dirname)/heartbeat_monitor.launch"/>
+
+  <!-- 启动navigation_logger -->
+  <include file="$(dirname)/navigation_logger.launch"/>
+
+  <!-- 启动move_base节点 -->
+  <node pkg="move_base" type="move_base" respawn="false" name="move_base" output="screen">
+
+     <!-- 加载costmap参数  -->
+    <rosparam file="$(dirname)/../config/unitree_g1/costmap/default/costmap_common_params.yaml" command="load" ns="global_costmap" subst_value="true"/>
+    <rosparam file="$(dirname)/../config/unitree_g1/costmap/default/costmap_common_params.yaml" command="load" ns="local_costmap" subst_value="true"/>
+    <rosparam file="$(dirname)/../config/unitree_g1/costmap/default/local_costmap_params.yaml" command="load" subst_value="true"/>
+    <rosparam file="$(dirname)/../config/unitree_g1/costmap/default/global_costmap_params.yaml" command="load" subst_value="true"/> 
+
+    <!-- 加载move_base参数 -->
+    <param name="SBPLLatticePlanner/primitive_filename" value="$(dirname)/../mprim/unicycle_diff_5cm.mprim" />
+    <rosparam file="$(dirname)/../config/unitree_g1/movebase/move_base_params.yaml" command="load" />
+    <rosparam file="$(dirname)/../config/unitree_g1/movebase/sbpl_global_planner_params.yaml" command="load" />
+    <rosparam file="$(dirname)/../config/unitree_g1/movebase/teb_local_planner_params.yaml" command="load" />
+
+    <remap from="cmd_vel" to="/robot/vel_cmd"/>
+
+  </node>
+
+</launch>

@@ -1,0 +1,85 @@
+glog_settings:
+  # 0: stderr only, 1: files only, 2: both.
+  log_destination: 2
+robot_config:
+  network_interface: "eth0"          # pc2 of g1
+  # mode_machine: 5
+  ankle_mode: "PR"
+  scene_filename: unitree_ros.install/robots/g1_description/g1_29dof.xml
+  sim_frequency: 500
+  init_qpos: []
+controller_iteration_timeout: 2 # milliseconds
+pipeline: g1
+urdf_path: unitree_ros.install/robots/g1_description/g1_29dof.urdf
+X_RobotBaseLioImu:
+  # Unit: m
+  translation: [2.8350e-04, 3.0000e-05, 4.0618e-01]
+  rotation: !xyzw [-0.99979858, 0.0, 0.02006994, 0.0]
+walking_speed: 1.0
+rotate_speed: !deg 120
+enable_api_check: false
+arm_action_duration: 5
+ignore_arm_action_timeout: 1
+description_per_serial_num: {}
+kp:
+  left_hip_pitch_joint: 200
+  left_hip_roll_joint: 150
+  left_hip_yaw_joint: 150
+  left_knee_joint: 200
+  left_ankle_pitch_joint: 40
+  left_ankle_roll_joint: 40
+  right_hip_pitch_joint: 200
+  right_hip_roll_joint: 150
+  right_hip_yaw_joint: 150
+  right_knee_joint: 200
+  right_ankle_pitch_joint: 40
+  right_ankle_roll_joint: 40
+  waist_yaw_joint: 200
+  waist_roll_joint: 200
+  waist_pitch_joint: 200
+  left_shoulder_pitch_joint: 300
+  left_shoulder_roll_joint: 300
+  left_shoulder_yaw_joint: 200
+  left_elbow_joint: 250
+  left_wrist_roll_joint: 100
+  left_wrist_pitch_joint: 100
+  left_wrist_yaw_joint: 100
+  right_shoulder_pitch_joint: 300
+  right_shoulder_roll_joint: 300
+  right_shoulder_yaw_joint: 200
+  right_elbow_joint: 250
+  right_wrist_roll_joint: 100
+  right_wrist_pitch_joint: 100
+  right_wrist_yaw_joint: 100
+  .default: 0
+kd:
+  left_hip_pitch_joint: 5
+  left_hip_roll_joint: 5
+  left_hip_yaw_joint: 5
+  left_knee_joint: 5
+  left_ankle_pitch_joint: 2
+  left_ankle_roll_joint: 2
+  right_hip_pitch_joint: 5
+  right_hip_roll_joint: 5
+  right_hip_yaw_joint: 5
+  right_knee_joint: 5
+  right_ankle_pitch_joint: 2
+  right_ankle_roll_joint: 2
+  waist_yaw_joint: 5
+  waist_roll_joint: 5
+  waist_pitch_joint: 5
+  left_shoulder_pitch_joint: 10
+  left_shoulder_roll_joint: 10
+  left_shoulder_yaw_joint: 10
+  left_elbow_joint: 10
+  left_wrist_roll_joint: 1
+  left_wrist_pitch_joint: 1
+  left_wrist_yaw_joint: 1
+  right_shoulder_pitch_joint: 10
+  right_shoulder_roll_joint: 10
+  right_shoulder_yaw_joint: 10
+  right_elbow_joint: 10
+  right_wrist_roll_joint: 1
+  right_wrist_pitch_joint: 1
+  right_wrist_yaw_joint: 1
+  .default: 0

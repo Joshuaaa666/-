@@ -1,0 +1,15 @@
+obstacle_range: 4.5  
+raytrace_range: 20.0  
+
+footprint: [[-0.34, 0.32], [0.34, 0.32], [0.34, -0.32], [-0.34, -0.32]]
+inflation_radius: 0.1 
+cost_scaling_factor:  10.0
+
+# if track_unknown_space is false, unknown space will be treated as free space
+# if track_unknown_space is true, unknown space will be treated as no_information space
+track_unknown_space: false
+
+observation_sources:  point_cloud_sensor
+# rgbd_sensor: {sensor_frame: body, data_type: PointCloud2, topic: /football_pointcloud, marking: true, clearing: true}
+point_cloud_sensor: {sensor_frame: xman/slam_link, data_type: PointCloud2, topic: /xman/point_cloud_imu_for_nav, marking: true,
+  clearing: true}

@@ -1,0 +1,12 @@
+<launch>
+
+  <!-- 日志级别，默认为"INFO" -->
+  <arg name="log_level" default="INFO"/>
+
+  <!-- 启动导航日志收集器 -->
+  <!-- 日志文件路径现在自动生成为: /data/roboticsx/log/navigation/[session]/navigation_system.log -->
+  <node name="navigation_logger" pkg="embodied_perception_sdk" type="navigation_logger.py" output="screen">
+      <param name="log_level" value="$(arg log_level)" />
+  </node>
+
+</launch>

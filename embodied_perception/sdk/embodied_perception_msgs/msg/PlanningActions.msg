@@ -1,0 +1,2 @@
+embodied_perception_msgs_ros1/PlanningAction[] actions
+bool interrupt

@@ -1,0 +1,44 @@
+<launch>
+  <arg name="scene_name" default="" doc="Unique scene name"/>
+  <arg name="scene_cache_dir" default="/data/scene_cache" doc="Path to scene cache directory where stores the slam map, navigation_map, occ_map and pcl bag."/>
+
+  <arg name="ros_namespace" default="xman"/>
+  <arg name="map_name" default="occ_map"/>
+  <arg name="pcl_topic" default="/$(arg ros_namespace)/point_cloud_imu_for_octomap"/>
+  <arg name="update_pointcloud_height_range" default="false" doc="Update pointcloud height range for octomap generation"/>
+  <arg name="octomap_params_file"
+       default="$(find embodied_perception_sdk)/embodied_perception/sdk/navigation/config/$(env TAIROS_PLATFORM_NAME)/octomap_params.yaml"
+       doc="Octomap parameters file"/>
+  <arg name="pointcloud_min_z" default="-2.0"/>
+  <arg name="pointcloud_max_z" default="2.0"/>
+  <arg name="max_range" default="500.0"/>
+  <arg name="bag_file" default="$(arg scene_cache_dir)/$(arg scene_name)/pcl.bag"/>
+  <arg name="bag_rate" default="2.0"/>
+
+  <arg name="has_bag_file" default="true"/>
+
+  <arg name="rviz" default="true" doc="Enable octomap visualization"/>
+
+  <!-- Launch the octomap_generator.py script as a ROS node -->
+  <!-- The script itself will handle launching octomap_convertor.launch internally -->
+  <node name="octomap_generator" pkg="embodied_perception_sdk" type="octomap_generator.py" output="screen">
+    <param name="ros_namespace" value="$(arg ros_namespace)"/>
+    <param name="map_name" value="$(arg map_name)"/>
+    <param name="pcl_topic" value="$(arg pcl_topic)"/>
+    <!-- When update_pointcloud_height_range is false, load from config file -->
+    <param if="$(arg update_pointcloud_height_range)" name="octomap_params_file" value=""/>
+    <param unless="$(arg update_pointcloud_height_range)" name="octomap_params_file" value="$(arg octomap_params_file)"/>
+    <!-- When update_pointcloud_height_range is true, use explicit parameters -->
+    <param if="$(arg update_pointcloud_height_range)" name="pointcloud_min_z" value="$(arg pointcloud_min_z)"/>
+    <param unless="$(arg update_pointcloud_height_range)" name="pointcloud_min_z" value=""/>
+    <param if="$(arg update_pointcloud_height_range)" name="pointcloud_max_z" value="$(arg pointcloud_max_z)"/>
+    <param unless="$(arg update_pointcloud_height_range)" name="pointcloud_max_z" value=""/>
+    <param name="max_range" value="$(arg max_range)"/>
+    <param if="$(arg has_bag_file)" name="bag_file" value="$(arg bag_file)"/>
+    <param unless="$(arg has_bag_file)" name="bag_file" value=""/>
+    <param name="bag_rate" value="$(arg bag_rate)"/>
+    <param name="map_root" value="$(arg scene_cache_dir)/$(arg scene_name)"/>
+    <param name="rviz" value="$(arg rviz)"/>
+  </node>
+
+</launch>

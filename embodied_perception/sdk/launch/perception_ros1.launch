@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<launch>
+    <arg name="local_mode" default="false" doc="Enable local mode for perception"/>
+    <arg name="robot_config" doc="Robot configuration file name"/>
+    <arg name="robot_id" default="" doc="Unique robot id"/>
+    <arg name="enable_graph_building" default="false" doc="Enable graph building"/>
+
+    <node name="perception" pkg="embodied_perception_sdk" type="perception.py" output="screen" required="true">
+        <param name="local_mode" type="bool" value="$(arg local_mode)"/>
+        <param name="robot_config" type="str" value="$(find embodied_perception_sdk)/embodied_perception/sdk/robot_configs/$(arg robot_config)"/>
+        <param name="robot_id" type="str" value="$(arg robot_id)"/>
+        <param name="enable_graph_building" type="bool" value="$(arg enable_graph_building)"/>
+    </node>
+
+</launch>

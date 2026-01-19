@@ -1,0 +1,46 @@
+<launch>
+
+  <arg name="ros_namespace" default="xman"/>
+  <arg name="pcl_topic" default="/$(arg ros_namespace)/point_cloud_imu_for_octomap"/>
+  <arg name="pointcloud_min_z" default="-1.0" doc="Minimum z value for point cloud filtering (m)"/>
+  <arg name="pointcloud_max_z" default="-0.35" doc="Maximum z value for point cloud filtering (m)"/>
+  <arg name="max_range" default="100.0" doc="Maximum sensor range (m)"/>
+
+  <!-- Ref: https://wiki.ros.org/octomap_server -->
+  <node pkg="octomap_server" type="octomap_server_node" name="octomap_server">
+
+    <!-- Unit: m -->
+    <param name="resolution" value="0.05" />
+    <!-- `/cloud_in`是`octomap_server`订阅的PointCloud2消息的topic -->
+    <remap from="/cloud_in" to="$(arg pcl_topic)" />
+
+    <param name="frame_id" type="string" value="$(arg ros_namespace)/world_link" />
+
+    <!-- 可以设置为移动的最远距离加上lidar的探测距离，单位m -->
+    <param name="sensor_model/max_range" value="$(arg max_range)" />
+
+    <!-- 扫图的时候: 在z方向（一般是更高的位置）一旦有ray穿过对应的grid，就会被置为miss，这会导致某个区域频繁的hit和miss，下面的参数可以缓解 -->
+    <!-- 常规参数：min越小，max越大越不敏感，默认参数0.12/0.97；低敏感参数0.01/0.99 -->
+    <!-- 推荐参数：hit越大，miss越小越不敏感，默认参数0.7/0.4；低敏感参数0.99/0.01 -->
+    <param name="sensor_model/min" value="0.12" />
+    <param name="sensor_model/max" value="0.97" />
+    <param name="sensor_model/hit" value="0.7" />
+    <param name="sensor_model/miss" value="0.4" />
+
+    <!-- 在世界坐标系的基础上是的最终的点云刚好集中在墙壁即可，避免涉及到地面和天花板；Unit: m -->
+    <!-- 手持平台: 0, 0.35 -->
+    <!-- Unitree G1平台: -1.0, -0.35 -->
+    <param name="pointcloud_max_z" value="$(arg pointcloud_max_z)" />
+    <param name="pointcloud_min_z" value="$(arg pointcloud_min_z)" />
+
+    <param name="height_map" value="false" />
+
+    <!-- Latch map message -->
+    <param name="latch" value="true" />
+  </node>
+
+  <!-- Enable rviz -->
+  <arg name="rviz" default="true" doc="Enable octomap visualization"/>
+  <node name="octomap_visualizer" pkg="rviz" type="rviz" args="-d $(env ROBOTICS_CONFIG_ROOT)/embodied_perception/sdk/navigation/rviz/octomap.rviz"
+  if="$(arg rviz)"/>
+</launch>

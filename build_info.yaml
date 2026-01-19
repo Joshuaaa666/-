@@ -1,0 +1,6 @@
+build_info:
+  working_branch: "release-embodied-perception-sdk-0.3.9"
+  working_head_id: "9ccf4149f4cbd8037313184a781b21b866a9a271"
+  working_head_info: "9ccf4149f4 (data_pipeline/collection_agent: Implement new frame for agent and fix some bugs (merge request !8362), 2025-11-13)"
+  base_commit_id: "9ccf4149f4cbd8037313184a781b21b866a9a271"
+  base_commit_info: "9ccf4149f4 (data_pipeline/collection_agent: Implement new frame for agent and fix some bugs (merge request !8362), 2025-11-13)"

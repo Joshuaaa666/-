@@ -1,0 +1,41 @@
+# Copyright 2025 Tencent. All rights reserved.
+# ref: https://doc.weixin.qq.com/sheet/e3_AI8AZgYxACgCNcfbFRZVQSiuqDdzg?scode=AJEAIQdfAAo0DpCbD3AI8AZgYxACg&tab=BB08J2
+
+uint16 SHAKE_HAND = 2
+uint16 HUG = 6
+uint16 STEP_FORWARD = 8
+uint16 STEP_BACKWARD = 9
+uint16 STEP_LEFT = 10
+uint16 STEP_RIGHT = 11
+uint16 TURN_LEFT = 12
+uint16 TURN_RIGHT = 13
+uint16 SCREEN_TALKING = 14
+uint16 SCREEN_HAPPY = 15
+uint16 SCREEN_SAD = 16
+uint16 SCREEN_NUMBER = 17
+uint16 SCREEN_WAITING = 18
+uint16 FOLD = 19
+uint16 UNFOLD = 20
+uint16 TAKE_PHOTO = 21
+uint16 TWO_HAND_KISS = 22
+uint16 LEFT_HAND_KISS = 23
+uint16 RIGHT_HAND_KISS = 24
+uint16 HANDS_UP = 25
+uint16 CLAP = 26
+uint16 HIGH_FIVE = 27
+uint16 FINGER_HEART = 28
+uint16 RIGHT_FINGER_HEART = 29
+uint16 REJECT = 30
+uint16 RIGHT_HAND_UP = 31
+uint16 X_RAY = 32
+uint16 FACE_WAVE = 33
+uint16 RELEASE_ARM = 34
+uint16 HIGH_WAVE = 35
+
+uint16 DAMP = 900
+uint16 STANDUP = 901
+uint16 WALK = 902
+uint16 SITDOWN = 903
+
+uint16 cmd_id
+float64 cmd_param

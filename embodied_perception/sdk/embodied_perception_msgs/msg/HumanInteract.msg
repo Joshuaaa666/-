@@ -1,0 +1,4 @@
+std_msgs/Header header
+string human_id
+string text_prompt
+sensor_msgs/CompressedImage image_prompt

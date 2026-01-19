@@ -1,0 +1,30 @@
+# Robot URDF model
+urdf_path: "/path/to/urdf"
+
+# Cloud API robot id
+robot_id: ""
+
+# Build scene graph from scratch
+reset_scene: True
+
+# Record robot observation or not
+oberservations:
+    record: False
+
+# Perception configuration
+perception:
+    detections:
+        run_type: "remote" # "native"
+    enable_attr_building: True
+
+# realsense
+camera_params:
+    camera_name: "realsense_455"
+    fov: 0
+    width: 1280
+    height: 720
+    distorion: []
+    fx: 644.024
+    fy: 643.179
+    cx: 637.073
+    cy: 376.363

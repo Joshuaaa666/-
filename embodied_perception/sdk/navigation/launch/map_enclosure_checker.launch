@@ -1,0 +1,20 @@
+<launch>
+  <!-- 参数定义 -->
+  <arg name="map_path" default="" doc="地图文件路径 (必需)"/>
+  <arg name="min_cluster_size" default="10" doc="最小未知区域集群大小，用于过滤孤立点"/>
+  <arg name="enable_visualization" default="true" doc="是否启用可视化并保存图像"/>
+
+  <!-- Map Enclosure Check Node -->
+  <node pkg="embodied_perception_sdk" type="map_enclosure_checker.py" name="map_enclosure_checkerer" output="screen">
+    
+    <!-- 地图文件路径参数 -->
+    <param name="map_path" value="$(arg map_path)" />
+    
+    <!-- 检查参数 -->
+    <param name="min_cluster_size" value="$(arg min_cluster_size)" />
+    
+    <!-- 可视化参数 -->
+    <param name="enable_visualization" value="$(arg enable_visualization)" />
+    
+  </node>
+</launch>

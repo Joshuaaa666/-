@@ -1,0 +1,10 @@
+string text_prompt
+sensor_msgs/CompressedImage image_prompt
+bool enable_pointcloud
+---
+# json string response
+string response_text
+string graph
+string pcd
+string[] object_ids
+int32 status

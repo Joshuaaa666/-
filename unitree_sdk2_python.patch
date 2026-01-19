@@ -1,0 +1,152 @@
+diff --git a/unitree_sdk2py/g1/audio/g1_audio_client.py b/unitree_sdk2py/g1/audio/g1_audio_client.py
+index d8d0bc3..8f5ce55 100644
+--- a/unitree_sdk2py/g1/audio/g1_audio_client.py
++++ b/unitree_sdk2py/g1/audio/g1_audio_client.py
+@@ -21,8 +21,8 @@ class AudioClient(Client):
+         self._RegistApi(ROBOT_API_ID_AUDIO_START_PLAY, 0)
+         self._RegistApi(ROBOT_API_ID_AUDIO_STOP_PLAY, 0)
+         self._RegistApi(ROBOT_API_ID_AUDIO_GET_VOLUME, 0)
+-        self._RegistApi(ROBOT_API_ID_AUDIO_SET_VOLUME, 0) 
+-        self._RegistApi(ROBOT_API_ID_AUDIO_SET_RGB_LED, 0) 
++        self._RegistApi(ROBOT_API_ID_AUDIO_SET_VOLUME, 0)
++        self._RegistApi(ROBOT_API_ID_AUDIO_SET_RGB_LED, 0)
+ 
+     ## API Call ##
+     def TtsMaker(self, text: str, speaker_id: int):
+@@ -35,6 +35,22 @@ class AudioClient(Client):
+         code, data = self._Call(ROBOT_API_ID_AUDIO_TTS, parameter)
+         return code
+ 
++    def PlayStream(self, app_name: str, stream_id: str, pcm_data: list):
++        p = {}
++        p["app_name"] = app_name
++        p["stream_id"] = stream_id
++        parameter = json.dumps(p)
++        code, data = self._CallParamBinary(ROBOT_API_ID_AUDIO_START_PLAY, parameter, pcm_data)
++        return code
++
++    def StopStream(self, app_name: str, stream_id: str):
++        p = {}
++        p["app_name"] = app_name
++        p["stream_id"] = stream_id
++        parameter = json.dumps(p)
++        code, data = self._Call(ROBOT_API_ID_AUDIO_STOP_PLAY, parameter)
++        return code
++
+     def GetVolume(self):
+         p = {}
+         parameter = json.dumps(p)
+diff --git a/unitree_sdk2py/rpc/client.py b/unitree_sdk2py/rpc/client.py
+index d774e53..d426cc5 100644
+--- a/unitree_sdk2py/rpc/client.py
++++ b/unitree_sdk2py/rpc/client.py
+@@ -30,7 +30,7 @@ class Client(ClientBase):
+ 
+     def GetApiVersion(self):
+         return self.__apiVersion
+-    
++
+     def GetServerApiVersion(self):
+         code, apiVerson = self._CallBase(RPC_API_ID_INTERNAL_API_VERSION, "{}", 0, 0)
+         if code != 0:
+@@ -48,14 +48,14 @@ class Client(ClientBase):
+             return self._CallBase(apiId, parameter, proirity, leaseId)
+         else:
+             return RPC_ERR_CLIENT_API_NOT_REG, None
+-            
++
+     def _CallNoReply(self, apiId: int, parameter: str):
+         ret, proirity, leaseId = self.__CheckApi(apiId)
+         if ret == 0:
+             return self._CallNoReplyBase(apiId, parameter, proirity, leaseId)
+         else:
+             return RPC_ERR_CLIENT_API_NOT_REG
+-    
++
+     def _CallBinary(self, apiId: int, parameter: list):
+         ret, proirity, leaseId = self.__CheckApi(apiId)
+         if ret == 0:
+@@ -69,21 +69,28 @@ class Client(ClientBase):
+             return self._CallBinaryNoReplyBase(apiId, parameter, proirity, leaseId)
+         else:
+             return RPC_ERR_CLIENT_API_NOT_REG
+-    
++
++    def _CallParamBinary(self, apiId: int, parameter: str, binary: list):
++        ret, proirity, leaseId = self.__CheckApi(apiId)
++        if ret == 0:
++            return self._CallParamBinaryBase(apiId, parameter, binary, proirity, leaseId)
++        else:
++            return RPC_ERR_CLIENT_API_NOT_REG, None
++
+     def _RegistApi(self, apiId: int, proirity: int):
+         self.__apiMapping[apiId] = proirity
+-    
++
+     def __CheckApi(self, apiId: int):
+         proirity = 0
+         leaseId = 0
+ 
+         if apiId > RPC_INTERNAL_API_ID_MAX:
+             proirity = self.__apiMapping.get(apiId)
+-            
++
+             if proirity is None:
+                 return RPC_ERR_CLIENT_API_NOT_REG, proirity, leaseId
+-            
++
+             if self.__enableLease:
+                 leaseId = self.__leaseClient.GetId()
+ 
+-        return 0, proirity, leaseId
+\ No newline at end of file
++        return 0, proirity, leaseId
+diff --git a/unitree_sdk2py/rpc/client_base.py b/unitree_sdk2py/rpc/client_base.py
+index 1bac028..2dcb285 100644
+--- a/unitree_sdk2py/rpc/client_base.py
++++ b/unitree_sdk2py/rpc/client_base.py
+@@ -55,11 +55,11 @@ class ClientBase:
+             return 0
+         else:
+             return RPC_ERR_CLIENT_SEND
+-    
++
+     def _CallBinaryBase(self, apiId: int, parameter: list, proirity: int, leaseId: int):
+         header = self.__SetHeader(apiId, leaseId, proirity, False)
+         request = Request(header, "", parameter)
+-        
++
+         future = self.__stub.SendRequest(request, self.__timeout)
+         if future is None:
+             return RPC_ERR_CLIENT_SEND, None
+@@ -85,7 +85,29 @@ class ClientBase:
+             return 0
+         else:
+             return RPC_ERR_CLIENT_SEND
+-    
++
++    def _CallParamBinaryBase(self, apiId: int, parameter: str, binary: list, proirity: int = 0, leaseId: int = 0):
++        header = self.__SetHeader(apiId, leaseId, proirity, False)
++        request = Request(header, parameter, binary)
++
++        future = self.__stub.SendRequest(request, self.__timeout)
++        if future is None:
++            return RPC_ERR_CLIENT_SEND, None
++
++        result = future.GetResult(self.__timeout)
++
++        if result.code != FutureResult.FUTURE_SUCC:
++            self.__stub.RemoveFuture(request.header.identity.id)
++            code = RPC_ERR_CLIENT_API_TIMEOUT if result.code == FutureResult.FUTUTE_ERR_TIMEOUT else RPC_ERR_UNKNOWN
++            return code, None
++
++        response = result.value
++
++        if response.header.identity.api_id != apiId:
++            return RPC_ERR_CLIENT_API_NOT_MATCH, None
++        else:
++            return response.header.status.code, response.data
++
+     def __SetHeader(self, apiId: int, leaseId: int, priority: int, noReply: bool):
+         identity = RequestIdentity(time.monotonic_ns(), apiId)
+         lease = RequestLease(leaseId)

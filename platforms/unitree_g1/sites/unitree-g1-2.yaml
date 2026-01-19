@@ -1,0 +1,97 @@
+platforms/unitree_g1/g1_params:
+  X_RobotBaseLioImu:
+    # Unit: m
+    translation: [2.8350e-04, 3.0000e-05, 4.0618e-01]
+    rotation: !xyzw [-0.99979858, 0.0, 0.02006994, 0.0]
+  description_per_serial_num:
+    head_realsense:
+      serial_num: "243222072291"
+      is_master: true
+      enable_temporal_filter: true
+      color_frame_width: 640
+      color_frame_height: 480
+      depth_frame_width: 640
+      depth_frame_height: 480
+      ir_frame_width: 640
+      ir_frame_height: 480
+      rotate_pi: false
+      frame_rate: 15
+    right_hand_realsense:
+      serial_num: "230322270440"
+      is_master: true
+      enable_temporal_filter: true
+      color_frame_width: 640
+      color_frame_height: 480
+      depth_frame_width: 640
+      depth_frame_height: 480
+      ir_frame_width: 640
+      ir_frame_height: 480
+      rotate_pi: false
+      frame_rate: 15
+
+  left_gripper_config:
+    port: /dev/ttyUSB0
+    id: 0
+    motor_lower: 0.0
+    motor_upper: 5.692
+  right_gripper_config:
+    port: /dev/ttyUSB1
+    id: 1
+    motor_lower: 0.0
+    motor_upper: 5.692
+
+drivers/input/tools/vr_teleoperator_params:
+  is_in_mirror: false
+  left_trigger_button: left_grip
+  right_trigger_button: right_grip
+  fix_rpy: [false, false, false]
+  xyz_scale: [1.0, 1.0, 1.0]
+  rpy_scale: [1.0, 1.0, 1.0]
+  T_RobotTele:
+    translation: [0, 0, 0]
+    rotation: !deg [0, 0, 0]
+  joint_transform:
+    left_wrist_yaw_joint:
+      j: left_trigger
+      axis: [0, 0, 1]
+      offset: 0
+    right_wrist_yaw_joint:
+      j: right_trigger
+      axis: [0, 0, 1]
+      offset: 0
+    waist_pitch_joint:
+      j: left_primary_axis_y
+      axis: [0, 0, 1]
+      offset: 0
+    waist_roll_joint:
+      j: left_primary_axis_x
+      axis: [0, 0, -1]
+      offset: 0
+    waist_yaw_joint:
+      j: right_primary_axis_x
+      axis: [0, 0, -1]
+      offset: 0
+    left_wrist_pitch_joint:
+      j: left_primary_button
+      axis: [0, 0, 1]
+      offset: 0
+    left_wrist_roll_joint:
+      j: left_secondary_button
+      axis: [0, 0, 1]
+      offset: 0
+    right_wrist_pitch_joint:
+      j: right_primary_button
+      axis: [0, 0, 1]
+      offset: 0
+    right_wrist_roll_joint:
+      j: right_secondary_button
+      axis: [0, 0, 1]
+      offset: 0
+    left_shoulder_pitch_joint:
+      j: left_grip
+      axis: [0, 0, 1]
+      offset: 0
+    right_shoulder_pitch_joint:
+      j: right_grip
+      axis: [0, 0, 1]
+      offset: 0

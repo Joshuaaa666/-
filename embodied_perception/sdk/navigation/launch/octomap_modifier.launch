@@ -1,0 +1,33 @@
+<launch>
+  <arg name="scene_name" default="" doc="Unique scene name"/>
+  <arg name="scene_cache_dir" default="/data/scene_cache" doc="Path to scene cache directory where stores the slam map, navigation_map, occ_map and pcl bag."/>
+
+  <arg name="map_name" default="occ_map"/>
+
+  <!-- Height clearing parameters -->
+  <arg name="keep_height_min" default="-0.35" doc="Minimum height to keep (m)"/>
+  <arg name="keep_height_max" default="-1.0" doc="Maximum height to keep (m)"/>
+  <arg name="enable_auto_clear" default="false" doc="Enable automatic height clearing for online mode"/>
+  <arg name="clear_interval" default="5.0" doc="Interval for automatic clearing (seconds) under enable_auto_clear"/>
+
+  <arg name="octo_file" default="$(arg scene_cache_dir)/$(arg scene_name)/occ_map.bt" />
+
+  <!-- Ref: https://wiki.ros.org/octomap_server -->
+  <node pkg="octomap_server" type="octomap_server_node" name="octomap_server" args="$(arg octo_file)">
+  </node>
+
+  <!-- Height cleaner node -->
+  <node name="octomap_modifier" pkg="embodied_perception_sdk" type="octomap_modifier.py" output="screen">
+    <param name="map_name" value="$(arg map_name)" />
+    <param name="keep_height_min" value="$(arg keep_height_min)" />
+    <param name="keep_height_max" value="$(arg keep_height_max)" />
+    <param name="enable_auto_clear" value="$(arg enable_auto_clear)" />
+    <param name="clear_interval" value="$(arg clear_interval)" />
+    <param name="map_root" value="$(arg scene_cache_dir)/$(arg scene_name)"/>
+  </node>
+
+  <!-- Enable rviz -->
+  <arg name="rviz" default="true" doc="Enable octomap visualization"/>
+  <node name="octomap_visualizer" pkg="rviz" type="rviz" args="-d $(env ROBOTICS_CONFIG_ROOT)/embodied_perception/sdk/navigation/rviz/octomap.rviz"
+  if="$(arg rviz)"/>
+</launch>

@@ -1,0 +1,30 @@
+# Robot URDF model
+urdf_path: "/path/to/urdf"
+
+# Cloud API robot id
+robot_id: "sim_robot_isaacsim_0"
+
+# Build scene graph from scratch
+reset_scene: False
+
+# Record robot observation or not
+oberservations:
+    record: False
+
+# Perception configuration
+perception:
+    detections:
+        run_type: "remote" # "native"
+    enable_attr_building: True
+
+# isaacsim
+camera_params:
+    camera_name: "isaacsim"
+    fov: 90
+    width: 640
+    height: 480
+    distorion: []
+    fx: 320
+    fy: 320
+    cx: 320
+    cy: 240

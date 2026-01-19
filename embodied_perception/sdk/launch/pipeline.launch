@@ -1,0 +1,99 @@
+<?xml version="1.0"?>
+<launch>
+    <!-- Launch parameters for perception and planning -->
+    <arg name="local_mode" default="false" doc="Enable local mode for perception"/>
+    <arg name="robot_config" default="robot_config_handheld_realsense_455.yaml" doc="Robot configuration file name"/>
+    <arg name="robot_id" default="" doc="Unique robot id"/>
+    <arg name="launch_perception" default="false" doc="Launch perception service node"/>
+    <arg name="launch_planning" default="true" doc="Launch planning service node"/>
+    <arg name="launch_rgbd" default="true" doc="Launch rgbd driver node"/>
+    <arg name="launch_slam" default="true" doc="Launch slam node"/>
+    <arg name="launch_pcl_feature_matching_reloc" default="false" doc="Launch relocalization node"/>
+    <arg name="launch_movebase" default="true" doc="Launch navigation movebase node"/>
+    <arg name="enable_graph_building" default="true" doc="Enable graph building for perception"/>
+    <arg name="use_gui" default="false" doc="Use GUI for the workflow launch"/>
+    <arg name="scene_name" default="" doc="Unique scene name"/>
+    <arg name="scene_cache_dir" default="/data/scene_cache" doc="Path to scene cache directory where stores the slam map, navigation_map, occ_map and pcl bag."/>
+
+    <!-- Arguments for Audio Interaction -->
+    <arg name="audio_input_mode" default="mini_program" doc="Audio input mode: 'mini_program' (default) or 'bluetooth'."/>
+
+    <!-- Launch parameters for rgbd -->
+    <arg name="rgbd_type" default="realsense" doc="The type of rgbd sensor to use: realsense, orbbec, zed"/>
+    <param name="rgbd_type" type="str" value="$(arg rgbd_type)" />
+    <env name="ROBOTICS_CONFIG_ROOT" value="$(find embodied_perception_sdk)"/>
+
+    <param name="LAUNCH_TIME_PARAM" command="date +'%Y-%m-%d_%H-%M-%S'"/>
+
+    <!-- Launch parameters for slam -->
+    <arg name="slam_mode" default="reloc"/>
+
+    <!-- Data source: replayer, sensor, rosmsgs or gazebo -->
+    <arg name="slam_data_source" default="sensor" doc="Data source: replayer, sensor, rosmsgs or gazebo"/>
+
+    <!-- Launch perception node -->
+    <include if="$(arg launch_perception)" file="$(find embodied_perception_sdk)/embodied_perception/sdk/launch/perception_ros1.launch">
+        <arg name="local_mode" value="$(arg local_mode)"/>
+        <arg name="robot_config" value="$(arg robot_config)"/>
+        <arg name="robot_id" value="$(arg robot_id)"/>
+        <arg name="enable_graph_building" value="$(arg enable_graph_building)"/>
+    </include>
+
+    <!-- Launch workflow node with GUI -->
+    <node if="$(arg use_gui)" name="gui_demo" pkg="embodied_perception_sdk" type="gui_demo.py" output="screen" required="true">
+        <param name="robot_config" type="str" value="$(find embodied_perception_sdk)/embodied_perception/sdk/robot_configs/$(arg robot_config)"/>
+        <param name="robot_id" type="str" value="$(arg robot_id)"/>
+        <param name="has_perception" type="bool" value="$(arg launch_perception)"/>
+        <param name="has_planning" type="bool" value="$(arg launch_planning)"/>
+        <param name="scene_name" type="str" value="$(arg scene_name)"/>
+        <param name="scene_cache_dir" type="str" value="$(arg scene_cache_dir)"/>
+    </node>
+    <!-- Launch workflow node without GUI -->
+    <node unless="$(arg use_gui)" name="workflow" pkg="embodied_perception_sdk" type="workflow.py" output="screen" required="true">
+        <param name="robot_config" type="str" value="$(find embodied_perception_sdk)/embodied_perception/sdk/robot_configs/$(arg robot_config)"/>
+        <param name="robot_id" type="str" value="$(arg robot_id)"/>
+        <param name="has_perception" type="bool" value="$(arg launch_perception)"/>
+        <param name="has_planning" type="bool" value="$(arg launch_planning)"/>
+        <param name="scene_name" type="str" value="$(arg scene_name)"/>
+        <param name="scene_cache_dir" type="str" value="$(arg scene_cache_dir)"/>
+    </node>
+
+    <node name="planning" pkg="embodied_perception_sdk" type="planning_manager.py" output="screen" required="true">
+        <param name="scene_name" type="str" value="$(arg scene_name)"/>
+        <param name="input_mode" value="$(arg audio_input_mode)" />
+    </node>
+
+    <!-- Launch camera driver node-->
+    <include if="$(arg launch_rgbd)" file="$(find embodied_perception_sdk)/embodied_perception/sdk/launch/rgbd_runner.launch">
+        <arg name="rgbd_type" value="$(arg rgbd_type)"/>
+        <env name="ROBOTICS_CONFIG_ROOT" value="$(env ROBOTICS_CONFIG_ROOT)"/>
+    </include>
+
+    <!-- Launch slam node-->
+    <include if="$(arg launch_slam)" file="$(find embodied_perception_sdk)/slam/launch/run_slam.launch">
+        <arg name="mode" value="$(arg slam_mode)"/>
+        <arg name="data_source" value="$(arg slam_data_source)"/>
+        <arg name="offline_pcd_file" value="$(arg scene_cache_dir)/$(arg scene_name)/scene.pcd"/>
+    </include>
+
+    <!-- Launch relocalization node-->
+    <include if="$(arg launch_pcl_feature_matching_reloc)" file="$(find embodied_perception_sdk)/slam/pcl_feature_matching_reloc/launch/pcl_feature_matching_reloc.launch">
+        <arg name="offline_pcd_file" value="$(arg scene_cache_dir)/$(arg scene_name)/scene_reloc.pcd"/>
+    </include>
+
+    <!-- Launch movebase navigation node-->
+    <include if="$(arg launch_movebase)" file="$(find embodied_perception_sdk)/embodied_perception/sdk/navigation/launch/move_base_$(env TAIROS_PLATFORM_NAME).launch">
+        <arg name="scene_name" value="$(arg scene_name)"/>
+        <arg name="scene_cache_dir" value="$(arg scene_cache_dir)"/>
+    </include>
+
+    <!-- Launch rviz node-->
+    <include if="$(arg use_gui)" file="$(find embodied_perception_sdk)/embodied_perception/sdk/launch/rviz.launch">
+        <arg name="has_movebase" value="$(arg launch_movebase)"/>
+    </include>
+
+    <!-- Launch ROS2 bridge node -->
+    <node name="ros2_bridge_node" pkg="embodied_perception_sdk" type="ros2_bridge_node" output="screen" required="true">
+    </node>
+
+</launch>

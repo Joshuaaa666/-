@@ -1,0 +1,25 @@
+publish_color_images: true
+publish_depth_images: true
+show_images: false
+description_per_serial_num:
+  example_orbbec:
+    serial_num: ""
+    extensions_relative_path: "."
+    color_frame_width: 1280
+    color_frame_height: 720
+    depth_frame_width: 1280
+    depth_frame_height: 720
+    ir_frame_width: 1280
+    ir_frame_height: 720
+    frame_rate: 30
+    auto_exposure: true
+    depth_exposure_time: 3000
+    color_exposure_time: 156
+    depth_gain: 16
+    color_gain: 16
+    enable_temporal_filter: false
+    enable_spatial_filter: false
+    enable_decimation_filter: false
+    enable_disparity_frame: false
+    enable_threshold_filter: false
+    enable_d2c: true

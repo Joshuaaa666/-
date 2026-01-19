@@ -1,0 +1,92 @@
+config:
+  kp:
+    left_hip_pitch_joint: 200
+    left_hip_roll_joint: 150
+    left_hip_yaw_joint: 150
+    left_knee_joint: 200
+    left_ankle_pitch_joint: 40
+    left_ankle_roll_joint: 40
+    right_hip_pitch_joint: 200
+    right_hip_roll_joint: 150
+    right_hip_yaw_joint: 150
+    right_knee_joint: 200
+    right_ankle_pitch_joint: 40
+    right_ankle_roll_joint: 40
+    waist_yaw_joint: 200
+    waist_roll_joint: 200
+    waist_pitch_joint: 200
+    left_shoulder_pitch_joint: 300
+    left_shoulder_roll_joint: 300
+    left_shoulder_yaw_joint: 200
+    left_elbow_joint: 250
+    left_wrist_roll_joint: 100
+    left_wrist_pitch_joint: 100
+    left_wrist_yaw_joint: 100
+    right_shoulder_pitch_joint: 300
+    right_shoulder_roll_joint: 300
+    right_shoulder_yaw_joint: 200
+    right_elbow_joint: 250
+    right_wrist_roll_joint: 100
+    right_wrist_pitch_joint: 100
+    right_wrist_yaw_joint: 100
+    .default: 0
+  kd:
+    left_hip_pitch_joint: 5
+    left_hip_roll_joint: 5
+    left_hip_yaw_joint: 5
+    left_knee_joint: 5
+    left_ankle_pitch_joint: 2
+    left_ankle_roll_joint: 2
+    right_hip_pitch_joint: 5
+    right_hip_roll_joint: 5
+    right_hip_yaw_joint: 5
+    right_knee_joint: 5
+    right_ankle_pitch_joint: 2
+    right_ankle_roll_joint: 2
+    waist_yaw_joint: 5
+    waist_roll_joint: 5
+    waist_pitch_joint: 5
+    left_shoulder_pitch_joint: 10
+    left_shoulder_roll_joint: 10
+    left_shoulder_yaw_joint: 10
+    left_elbow_joint: 10
+    left_wrist_roll_joint: 1
+    left_wrist_pitch_joint: 1
+    left_wrist_yaw_joint: 1
+    right_shoulder_pitch_joint: 10
+    right_shoulder_roll_joint: 10
+    right_shoulder_yaw_joint: 10
+    right_elbow_joint: 10
+    right_wrist_roll_joint: 1
+    right_wrist_pitch_joint: 1
+    right_wrist_yaw_joint: 1
+    .default: 0
+  default_q:
+    left_shoulder_roll_joint: 0.2
+    left_elbow_joint: 1.0
+    right_shoulder_roll_joint: -0.2
+    right_elbow_joint: 1.0
+    .default: 0
+
+dual_arm_ik_config:
+  max_joint_qdot: !deg 120
+  left_param_scope: platforms/unitree_g1/fsm/fsm_state_loco_vla_params/kinematics_parameter_left
+  right_param_scope: platforms/unitree_g1/fsm/fsm_state_loco_vla_params/kinematics_parameter_right
+
+kinematics_parameter_left:
+  T_ParentBase:
+    translation: [0, 0, 0]
+    rotation: !xyzw [0, 0, 0, 1]
+  urdf_file_path: drivers/unitree/description/third_party/g1_description/g1_left_arm.urdf
+  chain_start: torso_link
+  chain_end: left_wrist_yaw_link
+  enable_refinement: true
+
+kinematics_parameter_right:
+  T_ParentBase:
+    translation: [0, 0, 0]
+    rotation: !xyzw [0, 0, 0, 1]
+  urdf_file_path: drivers/unitree/description/third_party/g1_description/g1_right_arm.urdf
+  chain_start: torso_link
+  chain_end: right_wrist_yaw_link
+  enable_refinement: true

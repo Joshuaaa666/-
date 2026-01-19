@@ -1,0 +1,10 @@
+# 平台配置文件
+# Platform Configuration
+
+# 平台连接配置
+platform:
+  server_url: "wss://algo.tairos.tencent.com/message"
+  client_role: "controller"
+  client_role_id: "controller"
+  server_role: "planning_sdk"
+  debug: false

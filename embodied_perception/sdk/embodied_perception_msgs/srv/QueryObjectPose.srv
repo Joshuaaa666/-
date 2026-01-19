@@ -1,0 +1,5 @@
+string text_prompt
+---
+string response_text
+int32 status
+geometry_msgs/PoseStamped pose

@@ -1,0 +1,124 @@
+config:
+  policy_config:
+    "control":
+      model_path: "platforms/unitree_g1/model/fsm_state_rl_mimic/policy.onnx"
+      infer_thread_type: 1
+      frequency: 50
+  kp:
+    left_hip_pitch_joint: 200
+    left_hip_roll_joint: 150
+    left_hip_yaw_joint: 150
+    left_knee_joint: 200
+    left_ankle_pitch_joint: 40
+    left_ankle_roll_joint: 40
+    right_hip_pitch_joint: 200
+    right_hip_roll_joint: 150
+    right_hip_yaw_joint: 150
+    right_knee_joint: 200
+    right_ankle_pitch_joint: 40
+    right_ankle_roll_joint: 40
+    waist_yaw_joint: 200
+    waist_roll_joint: 200
+    waist_pitch_joint: 200
+    left_shoulder_pitch_joint: 80
+    left_shoulder_roll_joint: 80
+    left_shoulder_yaw_joint: 80
+    left_elbow_joint: 60
+    left_wrist_roll_joint: 40
+    left_wrist_pitch_joint: 40
+    left_wrist_yaw_joint: 40
+    right_shoulder_pitch_joint: 80
+    right_shoulder_roll_joint: 80
+    right_shoulder_yaw_joint: 80
+    right_elbow_joint: 60
+    right_wrist_roll_joint: 40
+    right_wrist_pitch_joint: 40
+    right_wrist_yaw_joint: 40
+    .default: 0
+  kd:
+    left_hip_pitch_joint: 5
+    left_hip_roll_joint: 5
+    left_hip_yaw_joint: 5
+    left_knee_joint: 5
+    left_ankle_pitch_joint: 2
+    left_ankle_roll_joint: 2
+    right_hip_pitch_joint: 5
+    right_hip_roll_joint: 5
+    right_hip_yaw_joint: 5
+    right_knee_joint: 5
+    right_ankle_pitch_joint: 2
+    right_ankle_roll_joint: 2
+    waist_yaw_joint: 5
+    waist_roll_joint: 5
+    waist_pitch_joint: 5
+    left_shoulder_pitch_joint: 3
+    left_shoulder_roll_joint: 3
+    left_shoulder_yaw_joint: 3
+    left_elbow_joint: 2
+    left_wrist_roll_joint: 2
+    left_wrist_pitch_joint: 2
+    left_wrist_yaw_joint: 2
+    right_shoulder_pitch_joint: 3
+    right_shoulder_roll_joint: 3
+    right_shoulder_yaw_joint: 3
+    right_elbow_joint: 2
+    right_wrist_roll_joint: 2
+    right_wrist_pitch_joint: 2
+    right_wrist_yaw_joint: 2
+    .default: 0
+  default_q:
+    left_hip_pitch_joint: -0.2
+    left_knee_joint: 0.42
+    left_ankle_pitch_joint: -0.23
+    right_hip_pitch_joint: -0.2
+    right_knee_joint: 0.42
+    right_ankle_pitch_joint: -0.23
+    left_shoulder_roll_joint: 0.2
+    left_elbow_joint: 1.4
+    right_shoulder_roll_joint: -0.2
+    right_elbow_joint: 1.4
+    .default: 0
+  action_scale:
+    .default: 0.2
+  joint_order_in_model: [
+    'left_hip_pitch_joint',
+    'right_hip_pitch_joint',
+    'waist_yaw_joint',
+    'left_hip_roll_joint',
+    'right_hip_roll_joint',
+    'waist_roll_joint',
+    'left_hip_yaw_joint',
+    'right_hip_yaw_joint',
+    'waist_pitch_joint',
+    'left_knee_joint',
+    'right_knee_joint',
+    'left_shoulder_pitch_joint',
+    'right_shoulder_pitch_joint',
+    'left_ankle_pitch_joint',
+    'right_ankle_pitch_joint',
+    'left_shoulder_roll_joint',
+    'right_shoulder_roll_joint',
+    'left_ankle_roll_joint',
+    'right_ankle_roll_joint',
+    'left_shoulder_yaw_joint',
+    'right_shoulder_yaw_joint',
+    'left_elbow_joint',
+    'right_elbow_joint',
+    'left_wrist_roll_joint',
+    'right_wrist_roll_joint',
+    'left_wrist_pitch_joint',
+    'right_wrist_pitch_joint',
+    'left_wrist_yaw_joint',
+    'right_wrist_yaw_joint',
+  ]
+  link_order_in_model: [
+    'left_ankle_roll_link',
+    'right_ankle_roll_link',
+    'left_wrist_yaw_link',
+    'right_wrist_yaw_link',
+    "left_shoulder_roll_link",
+    "right_shoulder_roll_link",
+  ]
+
+traj_file_path: "platforms/unitree_g1/data/LAFAN1/demo.json"
+start_frame: 0

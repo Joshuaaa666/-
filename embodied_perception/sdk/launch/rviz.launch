@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<launch>
+    <arg name="has_movebase" default="true" doc="Whether to launch move_base rviz node"/>
+
+    <!-- Launch rviz node -->
+    <node name="graph_visualizer" pkg="rviz" type="rviz" args="-d $(find embodied_perception_sdk)/embodied_perception/sdk/rviz/visualize_graph_ros1.rviz"/>
+    <node if="$(arg has_movebase)" name="movebase_rviz" pkg="rviz" type="rviz" args="-d $(env ROBOTICS_CONFIG_ROOT)/embodied_perception/sdk/navigation/rviz/move_base.rviz"/>
+    <node name="slam_rviz" pkg="rviz" type="rviz" args="-d $(env ROBOTICS_CONFIG_ROOT)/slam/rviz/slam_xman_ros1.rviz"/>
+</launch>

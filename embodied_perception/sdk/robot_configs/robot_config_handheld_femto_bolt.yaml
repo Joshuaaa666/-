@@ -1,0 +1,31 @@
+# Robot URDF model
+urdf_path: "/path/to/urdf"
+
+# Cloud API robot id
+robot_id: ""
+
+# Build scene graph from scratch
+reset_scene: True
+
+# Record robot observation or not
+oberservations:
+    record: False
+
+# Perception configuration
+perception:
+    detections:
+        run_type: "remote" # "native"
+    enable_attr_building: True
+
+# Femto Bolt
+camera_params:
+    camera_name: "femto_bolt"
+    fov: 0
+    width: 1280
+    height: 720
+    # k1, k2, p1, p2, k3
+    distorion: [0.074229, -0.070834, -0.000978, 0.000796, 0]
+    fx: 756.831515
+    fy: 755.501833
+    cx: 640.354021
+    cy: 367.391829

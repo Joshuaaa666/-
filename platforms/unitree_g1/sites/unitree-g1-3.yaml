@@ -1,0 +1,6 @@
+platforms/unitree_g1/g1_params:
+  X_RobotBaseLioImu:
+    # Unit: m
+    translation: [2.8350e-04, 3.0000e-05, 4.0618e-01]
+    rotation: !xyzw [-0.99979858, 0.0, 0.02006994, 0.0]
+  description_per_serial_num: {}

@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<launch>
+    <env name="ROBOTICS_CONFIG_ROOT" value="$(find embodied_perception_sdk)"/>
+
+    <group if="$(eval env('TAIROS_PLATFORM_NAME') == 'unitree_g1')">
+        <node name="robot_runner" pkg="embodied_perception_sdk" type="g1_runner" output="screen" args="api">
+        </node>
+    </group>
+
+    <group if="$(eval env('TAIROS_PLATFORM_NAME') == 'engineai_pm01')">
+        <env name="ROS_DOMAIN_ID" value="69"/>
+        <env name="ROS_LOCALHOST_ONLY" value="0"/>
+        <node name="robot_runner" pkg="embodied_perception_sdk" type="pm01_runner" output="screen">
+        </node>
+    </group>
+
+</launch>

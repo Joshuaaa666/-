@@ -1,0 +1,9 @@
+<package>
+  <name>embodied_perception_sdk</name>
+  <version>0.3.9</version>
+  <description>Tencent RoboticsX Embodied Perception SDK</description>
+  <author>Tencent</author>
+  <maintainer email="roboticsx@tencent.com" />
+  <license>Not yet published</license>
+  <buildtool_depend>catkin</buildtool_depend>
+</package>

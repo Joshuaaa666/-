@@ -1,0 +1,90 @@
+prompt_classes:
+  - picture
+  - chair
+  - pillow
+  - lamp
+  - cabinet
+  - curtain
+  - table
+  - plant
+  - mirror
+  - towel
+  - sink
+  - shelves
+  - sofa
+  - bed
+  - night stand
+  - toilet
+  - stool
+  - vase
+  - television
+  - pot
+  - desk
+  - coffee table
+  - counter
+  - bench
+  - garbage bin
+  - fireplace
+  - bathtub
+  - air vent
+  - faucet
+  - toilet paper
+  - fan
+  - sculpture
+  - dresser
+  - rug
+  - ottoman
+  - refrigerator
+  - bookshelf
+  - wardrobe
+  - drawer
+  - light switch
+  - chandelier
+  - oven
+  - clock
+  - stove
+  - washing machine
+  - shower curtain
+  - blinds
+  - bowl
+  - tissue box
+  - plate
+  - tv stand
+  - heater
+  - headboard
+  - bucket
+  - candle
+  - flower pot
+  - speaker
+  - furniture
+  - curtain rod
+  - floor mat
+  - blanket
+  - shower head
+  - soap
+  - thermostat
+  - radiator
+  - kitchen island
+  - paper towel
+  - sheet
+  - dishwasher
+  - cup
+  - light
+  - candlestick
+  - lamp shade
+  - soap dish
+  - placemat
+  - comforter
+  - storage bin
+  - globe
+  - mantle
+  - toaster
+  - bookrack
+  - trophy
+  - vacuum cleaner
+  - quilt
+  - alarm clock
+  - coffee machine
+  - tissue
+  - wall stand
+  - water fountain

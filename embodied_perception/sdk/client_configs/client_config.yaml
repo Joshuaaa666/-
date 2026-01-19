@@ -1,0 +1,49 @@
+# Cloud algorithm token
+cloud_algo_token: "0|6WdVtZrHf8urJPxW1kp0rfWH9P5_gM_SKRnpVlsrCPNcJvAqgRt74ub9foCahZjVKD8CjeeiKF9sqGhVHf3s53hf9A8nX4xBXbNt1eXuuSs9LSPxqGYJMSq7z-SdXmCFCcsI3ici9GtQ|NLsD750D3Sfj0UvtfcR6I78fPTjYy-fuMW8500nlv-o="
+
+# Cloud algorithm URL
+cloud_algo_url: "https://algo.tairos.tencent.com"
+local_algo_url: "http://127.0.0.1:8000"
+
+# Cloud API path
+cloud_post_init_path: "/perception/init"
+cloud_post_send_env_path: "/perception/send_env"
+cloud_post_query_path: "/perception/query"
+cloud_post_human_interact_path: "/perception/human_interact"
+
+# ROS tf frame of world
+world_frame: xman/world_link
+
+# ROS tf frame of robot
+robot_frame: xman/slam_link
+
+# ROS tf frame of rgb camera
+rgb_camera_frame: xman/rgb_camera_link
+
+# Cloud planning URL
+cloud_planning_url: "wss://algo.tairos.tencent.com/keepalive"
+local_planning_url: "ws://localhost:8765"
+
+# Whether to run perception and planning in local mode
+local_mode: False
+
+# Name of the prompt classes file to override the default prompt classes
+prompt_classes_file_name: ""   # "prompt_classes_home_scene.yaml" or "prompt_classes_office_scene.yaml" or any other yaml file
+
+# Enable face detection or not
+enable_face_detection: False
+
+# Enable ASR/TTS
+enable_audio: True
+
+# Enable g1 audio
+use_g1_audio: True
+
+# Audio API configuration (can override audio_config.yaml)
+audio_api: "wechat"  # Options: "dashscope" or "wechat"
+
+# Robot name
+robot_name: ""
+
+# socks5 proxy
+socks5_proxy: ""  # or "socks5h://127.0.0.1:18080"

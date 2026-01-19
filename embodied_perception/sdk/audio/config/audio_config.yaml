@@ -1,0 +1,91 @@
+# 音频配置文件
+# Audio Configuration
+
+audio_processing:
+  samples_per_sec: 16000
+  bits_per_sample: 16
+  voice_file_type: 2
+  voice_encode_type: 1
+  max_result_count: 1
+  result_type: 1
+  vr_domain: 10
+
+# 音频API配置
+audio:
+  # API类型: "dashscope" 或 "wechat"
+  api: "wechat"
+
+  # 是否使用G1机器人音频输出 (false为PC扬声器)
+  use_g1_audio: true
+
+  # DashScope API配置
+  dashscope:
+    api_key: ""  # 从环境变量 DASHSCOPE_API_KEY 读取，如果为空
+    model: "cosyvoice-v2"
+    voice: "longze_v2"
+    asr_model: "paraformer-realtime-v2"
+
+  # WeChat API配置
+  wechat:
+    asr:
+      appid: "" # 从环境变量 WECHAT_ASR_APPID 读取，如果为空
+      uri_base: "https://api.pr.weixin.qq.com/cgi-bin/wxvoicereco?cmd=6&voice_id=zkd"
+      stream_chunk_size: 64000
+      request_timeout: 10
+      max_retries: 3
+      retry_delay: 0.1
+
+      # 热词表（可选）
+      # 示例：
+      # adapt_words: |
+      #   小威#1
+      #   元宝#10
+      adapt_words: |
+
+    tts:
+      # 从环境变量 WECHAT_TTS_BIZ_ID 读取，如果为空
+      biz_id: ""
+      reg_id: ""
+      url_base: "https://api.pr.weixin.qq.com"
+      is_streaming: true
+      max_polls: 200
+      poll_interval: 0.1
+      output_dir: ""
+
+  trtc:
+    asr:
+      chunk_size: 32000
+      sample_rate: 16000
+    tts:
+      region: "ap-beijing"
+      voice_id: "妮卡"
+      audio_format: "pcm"
+      sample_rate: 24000
+      channels: 1
+      bits_per_sample: 16
+      output_dir: ""
+
+  # 音频处理参数
+  processing:
+    samples_per_sec: 16000
+    bits_per_sample: 16
+    voice_file_type: 2
+    voice_encode_type: 1
+    max_result_count: 1
+    result_type: 1
+    vr_domain: 10
+
+  # 音频参数
+  sample_rate: 16000
+  channels: 1
+  format: "int16"
+
+# 录音配置
+recording:
+  sample_rate: 16000
+  channels: 1
+  format: "int16"
+  max_duration: 30  # 最大录音时长(秒)
+  chunk_size: 8000
+  input_timeout: 2.0
+  join_timeout: 5.0

@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>embodied_perception_msgs_ros1</name>
+  <version>0.0.1</version>
+  <description>The embodied_perception_msgs_ros1 package for ROS 1</description>
+  <maintainer email="elliexyang@tencent.com">elliexyang</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <build_depend>message_generation</build_depend>
+  <build_depend>std_msgs</build_depend>
+  <build_depend>sensor_msgs</build_depend>
+
+  <exec_depend>message_runtime</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+
+  <export>
+    <build_type>catkin</build_type>
+  </export>
+</package>
